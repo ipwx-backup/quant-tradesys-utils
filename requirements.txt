@@ -1,0 +1,5 @@
+msgpack
+pandas
+python-snappy
+PyYAML
+ujson
