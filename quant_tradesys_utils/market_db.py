@@ -118,15 +118,26 @@ class MarketDB(object):
 
     def __init__(self, root_dir: Optional[str] = None):
         if root_dir is None:
-            with open('/etc/quant-tradesys.yml', 'r', encoding='utf-8') as f:
-                cfg = yaml.safe_load(f.read())
-                root_dir = os.path.abspath(
-                    os.path.join(
-                        cfg['market_db']['data_dir'],
-                        cfg.get('data_ns', 'tradesys'),
-                        'shared'
+            candidates = filter(
+                lambda s: s,
+                [
+                    os.environ.get('QUANT_TRADESYS_CONFIG_FILE', None),
+                    '/etc/quant-tradesys.yml',
+                ]
+            )
+            for cand in candidates:
+                with open(cand, 'r', encoding='utf-8') as f:
+                    cfg = yaml.safe_load(f.read())
+                    root_dir = os.path.abspath(
+                        os.path.join(
+                            cfg['market_db']['data_dir'],
+                            cfg.get('data_ns', 'tradesys'),
+                            'shared'
+                        )
                     )
-                )
+                break
+        if root_dir is None:
+            raise NotImplementedError('No quant-tradesys config file can be loaded, `root_dir` is required.')
         self.root_dir = root_dir
 
     # vtSymbol related operations
