@@ -55,6 +55,12 @@ class KeyValueDB(object):
     def putValue(self, key: Union[str, bytes, date], value: Union[str, bytes]):
         raise NotImplementedError()
 
+    def loadObject(self, key: Union[str, bytes, date]):
+        return self._decode(self.getValue(key), False)
+
+    def storeObject(self, key: Union[str, bytes, date], obj: Any):
+        return self.putValue(key, self._encode(obj, 'json'))
+
 
 class FileKeyValueDB(KeyValueDB):
 
@@ -100,6 +106,11 @@ class FileKeyValueDB(KeyValueDB):
 class SqliteKeyValueDB(KeyValueDB):
 
     conn = None
+    table_name: str
+
+    def __init__(self, path: str, table_name: str = 'data'):
+        super().__init__(path)
+        self.table_name = table_name
 
     def __enter__(self):
         parent_dir = os.path.split(os.path.abspath(self.path))[0]
@@ -109,7 +120,7 @@ class SqliteKeyValueDB(KeyValueDB):
         self.conn.text_factory = bytes
         with self._scoped_cursor() as cur:
             cur.execute(
-                'CREATE TABLE IF NOT EXISTS "data" ('
+                f'CREATE TABLE IF NOT EXISTS "{self.table_name}" ('
                 '  "key" VARCHAR PRIMARY KEY,'
                 '  "value" BLOB'
                 ');'
@@ -135,7 +146,9 @@ class SqliteKeyValueDB(KeyValueDB):
         with self._scoped_cursor() as cur:
             return [
                 _s(row[0])
-                for row in cur.execute('SELECT "key" FROM "data" ORDER BY "key" ASC')
+                for row in cur.execute(
+                    f'SELECT "key" FROM "{self.table_name}" ORDER BY "key" ASC'
+                )
             ]
 
     def getValue(self, key: Union[str, bytes, date]) -> bytes:
@@ -145,7 +158,10 @@ class SqliteKeyValueDB(KeyValueDB):
             key = key.encode('utf-8')
 
         with self._scoped_cursor() as cur:
-            cur.execute('SELECT "value" FROM "data" WHERE "key" = :k', {'k': key})
+            cur.execute(
+                f'SELECT "value" FROM "{self.table_name}" WHERE "key" = :k',
+                {'k': key}
+            )
             row = cur.fetchone()
             if row is not None:
                 return row[0]
@@ -159,5 +175,8 @@ class SqliteKeyValueDB(KeyValueDB):
             value = value.encode('utf-8')
 
         with self._scoped_cursor() as cur:
-            cur.execute('INSERT OR REPLACE INTO "data" ("key", "value") VALUES (:k, :v)', {'k': key, 'v': value})
+            cur.execute(
+                f'INSERT OR REPLACE INTO "{self.table_name}" ("key", "value") VALUES (:k, :v)',
+                {'k': key, 'v': value}
+            )
             self.conn.commit()
