@@ -6,7 +6,6 @@
 /.dist
 
 # exclude any possible data files
-*.csv
 *.hdf
 *.db
 

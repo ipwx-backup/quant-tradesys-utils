@@ -77,10 +77,12 @@ class BarDB(SqliteKeyValueDB):
         return [datetime.strptime(k, '%Y-%m-%d').date() for k in self.getKeys()]
 
     def loadDayBar(self, day) -> Optional[ObjectDict]:
-        r = self._decode(self.getValue(day), is_vec=False)
+        r = self.getValue(day)
         if r is not None:
-            r = self._process_bar(r)
-            r['date'] = r.pop('dateTime').date()
+            r = self._decode(r, is_vec=False)
+            if r is not None:
+                r = self._process_bar(r)
+                r['date'] = r.pop('dateTime').date()
         return r
 
     def loadDayBarsDataFrame(self) -> pd.DataFrame:

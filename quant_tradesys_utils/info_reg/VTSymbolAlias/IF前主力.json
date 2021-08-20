@@ -1,0 +1,557 @@
+{
+  "name": "IF前主力",
+  "mapping": [
+    {
+      "startDate": "2010-05-18",
+      "vtSymbol": "IF1005.CFFEX"
+    },
+    {
+      "startDate": "2010-06-17",
+      "vtSymbol": "IF1006.CFFEX"
+    },
+    {
+      "startDate": "2010-07-15",
+      "vtSymbol": "IF1007.CFFEX"
+    },
+    {
+      "startDate": "2010-08-18",
+      "vtSymbol": "IF1008.CFFEX"
+    },
+    {
+      "startDate": "2010-09-16",
+      "vtSymbol": "IF1009.CFFEX"
+    },
+    {
+      "startDate": "2010-10-14",
+      "vtSymbol": "IF1010.CFFEX"
+    },
+    {
+      "startDate": "2010-11-11",
+      "vtSymbol": "IF1011.CFFEX"
+    },
+    {
+      "startDate": "2010-12-15",
+      "vtSymbol": "IF1012.CFFEX"
+    },
+    {
+      "startDate": "2011-01-20",
+      "vtSymbol": "IF1101.CFFEX"
+    },
+    {
+      "startDate": "2011-02-15",
+      "vtSymbol": "IF1102.CFFEX"
+    },
+    {
+      "startDate": "2011-03-16",
+      "vtSymbol": "IF1103.CFFEX"
+    },
+    {
+      "startDate": "2011-04-14",
+      "vtSymbol": "IF1104.CFFEX"
+    },
+    {
+      "startDate": "2011-05-17",
+      "vtSymbol": "IF1105.CFFEX"
+    },
+    {
+      "startDate": "2011-06-16",
+      "vtSymbol": "IF1106.CFFEX"
+    },
+    {
+      "startDate": "2011-07-14",
+      "vtSymbol": "IF1107.CFFEX"
+    },
+    {
+      "startDate": "2011-08-16",
+      "vtSymbol": "IF1108.CFFEX"
+    },
+    {
+      "startDate": "2011-09-15",
+      "vtSymbol": "IF1109.CFFEX"
+    },
+    {
+      "startDate": "2011-10-19",
+      "vtSymbol": "IF1110.CFFEX"
+    },
+    {
+      "startDate": "2011-11-16",
+      "vtSymbol": "IF1111.CFFEX"
+    },
+    {
+      "startDate": "2011-12-15",
+      "vtSymbol": "IF1112.CFFEX"
+    },
+    {
+      "startDate": "2012-01-18",
+      "vtSymbol": "IF1201.CFFEX"
+    },
+    {
+      "startDate": "2012-02-15",
+      "vtSymbol": "IF1202.CFFEX"
+    },
+    {
+      "startDate": "2012-03-14",
+      "vtSymbol": "IF1203.CFFEX"
+    },
+    {
+      "startDate": "2012-04-18",
+      "vtSymbol": "IF1204.CFFEX"
+    },
+    {
+      "startDate": "2012-05-16",
+      "vtSymbol": "IF1205.CFFEX"
+    },
+    {
+      "startDate": "2012-06-13",
+      "vtSymbol": "IF1206.CFFEX"
+    },
+    {
+      "startDate": "2012-07-18",
+      "vtSymbol": "IF1207.CFFEX"
+    },
+    {
+      "startDate": "2012-08-15",
+      "vtSymbol": "IF1208.CFFEX"
+    },
+    {
+      "startDate": "2012-09-19",
+      "vtSymbol": "IF1209.CFFEX"
+    },
+    {
+      "startDate": "2012-10-18",
+      "vtSymbol": "IF1210.CFFEX"
+    },
+    {
+      "startDate": "2012-11-15",
+      "vtSymbol": "IF1211.CFFEX"
+    },
+    {
+      "startDate": "2012-12-18",
+      "vtSymbol": "IF1212.CFFEX"
+    },
+    {
+      "startDate": "2013-01-16",
+      "vtSymbol": "IF1301.CFFEX"
+    },
+    {
+      "startDate": "2013-02-07",
+      "vtSymbol": "IF1302.CFFEX"
+    },
+    {
+      "startDate": "2013-03-14",
+      "vtSymbol": "IF1303.CFFEX"
+    },
+    {
+      "startDate": "2013-04-18",
+      "vtSymbol": "IF1304.CFFEX"
+    },
+    {
+      "startDate": "2013-05-15",
+      "vtSymbol": "IF1305.CFFEX"
+    },
+    {
+      "startDate": "2013-06-19",
+      "vtSymbol": "IF1306.CFFEX"
+    },
+    {
+      "startDate": "2013-07-18",
+      "vtSymbol": "IF1307.CFFEX"
+    },
+    {
+      "startDate": "2013-08-14",
+      "vtSymbol": "IF1308.CFFEX"
+    },
+    {
+      "startDate": "2013-09-18",
+      "vtSymbol": "IF1309.CFFEX"
+    },
+    {
+      "startDate": "2013-10-17",
+      "vtSymbol": "IF1310.CFFEX"
+    },
+    {
+      "startDate": "2013-11-14",
+      "vtSymbol": "IF1311.CFFEX"
+    },
+    {
+      "startDate": "2013-12-19",
+      "vtSymbol": "IF1312.CFFEX"
+    },
+    {
+      "startDate": "2014-01-16",
+      "vtSymbol": "IF1401.CFFEX"
+    },
+    {
+      "startDate": "2014-02-19",
+      "vtSymbol": "IF1402.CFFEX"
+    },
+    {
+      "startDate": "2014-03-20",
+      "vtSymbol": "IF1403.CFFEX"
+    },
+    {
+      "startDate": "2014-04-17",
+      "vtSymbol": "IF1404.CFFEX"
+    },
+    {
+      "startDate": "2014-05-15",
+      "vtSymbol": "IF1405.CFFEX"
+    },
+    {
+      "startDate": "2014-06-19",
+      "vtSymbol": "IF1406.CFFEX"
+    },
+    {
+      "startDate": "2014-07-17",
+      "vtSymbol": "IF1407.CFFEX"
+    },
+    {
+      "startDate": "2014-08-14",
+      "vtSymbol": "IF1408.CFFEX"
+    },
+    {
+      "startDate": "2014-09-18",
+      "vtSymbol": "IF1409.CFFEX"
+    },
+    {
+      "startDate": "2014-10-16",
+      "vtSymbol": "IF1410.CFFEX"
+    },
+    {
+      "startDate": "2014-11-19",
+      "vtSymbol": "IF1411.CFFEX"
+    },
+    {
+      "startDate": "2014-12-17",
+      "vtSymbol": "IF1412.CFFEX"
+    },
+    {
+      "startDate": "2015-01-15",
+      "vtSymbol": "IF1501.CFFEX"
+    },
+    {
+      "startDate": "2015-02-16",
+      "vtSymbol": "IF1502.CFFEX"
+    },
+    {
+      "startDate": "2015-03-19",
+      "vtSymbol": "IF1503.CFFEX"
+    },
+    {
+      "startDate": "2015-04-16",
+      "vtSymbol": "IF1504.CFFEX"
+    },
+    {
+      "startDate": "2015-05-14",
+      "vtSymbol": "IF1505.CFFEX"
+    },
+    {
+      "startDate": "2015-06-18",
+      "vtSymbol": "IF1506.CFFEX"
+    },
+    {
+      "startDate": "2015-07-16",
+      "vtSymbol": "IF1507.CFFEX"
+    },
+    {
+      "startDate": "2015-08-20",
+      "vtSymbol": "IF1508.CFFEX"
+    },
+    {
+      "startDate": "2015-09-17",
+      "vtSymbol": "IF1509.CFFEX"
+    },
+    {
+      "startDate": "2015-10-15",
+      "vtSymbol": "IF1510.CFFEX"
+    },
+    {
+      "startDate": "2015-11-19",
+      "vtSymbol": "IF1511.CFFEX"
+    },
+    {
+      "startDate": "2015-12-17",
+      "vtSymbol": "IF1512.CFFEX"
+    },
+    {
+      "startDate": "2016-01-14",
+      "vtSymbol": "IF1601.CFFEX"
+    },
+    {
+      "startDate": "2016-02-18",
+      "vtSymbol": "IF1602.CFFEX"
+    },
+    {
+      "startDate": "2016-03-17",
+      "vtSymbol": "IF1603.CFFEX"
+    },
+    {
+      "startDate": "2016-04-14",
+      "vtSymbol": "IF1604.CFFEX"
+    },
+    {
+      "startDate": "2016-05-19",
+      "vtSymbol": "IF1605.CFFEX"
+    },
+    {
+      "startDate": "2016-06-16",
+      "vtSymbol": "IF1606.CFFEX"
+    },
+    {
+      "startDate": "2016-07-14",
+      "vtSymbol": "IF1607.CFFEX"
+    },
+    {
+      "startDate": "2016-08-18",
+      "vtSymbol": "IF1608.CFFEX"
+    },
+    {
+      "startDate": "2016-09-14",
+      "vtSymbol": "IF1609.CFFEX"
+    },
+    {
+      "startDate": "2016-10-20",
+      "vtSymbol": "IF1610.CFFEX"
+    },
+    {
+      "startDate": "2016-11-17",
+      "vtSymbol": "IF1611.CFFEX"
+    },
+    {
+      "startDate": "2016-12-15",
+      "vtSymbol": "IF1612.CFFEX"
+    },
+    {
+      "startDate": "2017-01-19",
+      "vtSymbol": "IF1701.CFFEX"
+    },
+    {
+      "startDate": "2017-02-16",
+      "vtSymbol": "IF1702.CFFEX"
+    },
+    {
+      "startDate": "2017-03-16",
+      "vtSymbol": "IF1703.CFFEX"
+    },
+    {
+      "startDate": "2017-04-20",
+      "vtSymbol": "IF1704.CFFEX"
+    },
+    {
+      "startDate": "2017-05-18",
+      "vtSymbol": "IF1705.CFFEX"
+    },
+    {
+      "startDate": "2017-06-15",
+      "vtSymbol": "IF1706.CFFEX"
+    },
+    {
+      "startDate": "2017-07-20",
+      "vtSymbol": "IF1707.CFFEX"
+    },
+    {
+      "startDate": "2017-08-17",
+      "vtSymbol": "IF1708.CFFEX"
+    },
+    {
+      "startDate": "2017-09-14",
+      "vtSymbol": "IF1709.CFFEX"
+    },
+    {
+      "startDate": "2017-10-19",
+      "vtSymbol": "IF1710.CFFEX"
+    },
+    {
+      "startDate": "2017-11-16",
+      "vtSymbol": "IF1711.CFFEX"
+    },
+    {
+      "startDate": "2017-12-14",
+      "vtSymbol": "IF1712.CFFEX"
+    },
+    {
+      "startDate": "2018-01-18",
+      "vtSymbol": "IF1801.CFFEX"
+    },
+    {
+      "startDate": "2018-02-13",
+      "vtSymbol": "IF1802.CFFEX"
+    },
+    {
+      "startDate": "2018-03-15",
+      "vtSymbol": "IF1803.CFFEX"
+    },
+    {
+      "startDate": "2018-04-19",
+      "vtSymbol": "IF1804.CFFEX"
+    },
+    {
+      "startDate": "2018-05-17",
+      "vtSymbol": "IF1805.CFFEX"
+    },
+    {
+      "startDate": "2018-06-14",
+      "vtSymbol": "IF1806.CFFEX"
+    },
+    {
+      "startDate": "2018-07-19",
+      "vtSymbol": "IF1807.CFFEX"
+    },
+    {
+      "startDate": "2018-08-16",
+      "vtSymbol": "IF1808.CFFEX"
+    },
+    {
+      "startDate": "2018-09-20",
+      "vtSymbol": "IF1809.CFFEX"
+    },
+    {
+      "startDate": "2018-10-18",
+      "vtSymbol": "IF1810.CFFEX"
+    },
+    {
+      "startDate": "2018-11-15",
+      "vtSymbol": "IF1811.CFFEX"
+    },
+    {
+      "startDate": "2018-12-20",
+      "vtSymbol": "IF1812.CFFEX"
+    },
+    {
+      "startDate": "2019-01-17",
+      "vtSymbol": "IF1901.CFFEX"
+    },
+    {
+      "startDate": "2019-02-14",
+      "vtSymbol": "IF1902.CFFEX"
+    },
+    {
+      "startDate": "2019-03-14",
+      "vtSymbol": "IF1903.CFFEX"
+    },
+    {
+      "startDate": "2019-04-18",
+      "vtSymbol": "IF1904.CFFEX"
+    },
+    {
+      "startDate": "2019-05-16",
+      "vtSymbol": "IF1905.CFFEX"
+    },
+    {
+      "startDate": "2019-06-20",
+      "vtSymbol": "IF1906.CFFEX"
+    },
+    {
+      "startDate": "2019-07-18",
+      "vtSymbol": "IF1907.CFFEX"
+    },
+    {
+      "startDate": "2019-08-15",
+      "vtSymbol": "IF1908.CFFEX"
+    },
+    {
+      "startDate": "2019-09-19",
+      "vtSymbol": "IF1909.CFFEX"
+    },
+    {
+      "startDate": "2019-10-17",
+      "vtSymbol": "IF1910.CFFEX"
+    },
+    {
+      "startDate": "2019-11-14",
+      "vtSymbol": "IF1911.CFFEX"
+    },
+    {
+      "startDate": "2019-12-19",
+      "vtSymbol": "IF1912.CFFEX"
+    },
+    {
+      "startDate": "2020-01-16",
+      "vtSymbol": "IF2001.CFFEX"
+    },
+    {
+      "startDate": "2020-02-19",
+      "vtSymbol": "IF2002.CFFEX"
+    },
+    {
+      "startDate": "2020-03-19",
+      "vtSymbol": "IF2003.CFFEX"
+    },
+    {
+      "startDate": "2020-04-16",
+      "vtSymbol": "IF2004.CFFEX"
+    },
+    {
+      "startDate": "2020-05-14",
+      "vtSymbol": "IF2005.CFFEX"
+    },
+    {
+      "startDate": "2020-06-18",
+      "vtSymbol": "IF2006.CFFEX"
+    },
+    {
+      "startDate": "2020-07-16",
+      "vtSymbol": "IF2007.CFFEX"
+    },
+    {
+      "startDate": "2020-08-20",
+      "vtSymbol": "IF2008.CFFEX"
+    },
+    {
+      "startDate": "2020-09-17",
+      "vtSymbol": "IF2009.CFFEX"
+    },
+    {
+      "startDate": "2020-10-15",
+      "vtSymbol": "IF2010.CFFEX"
+    },
+    {
+      "startDate": "2020-11-19",
+      "vtSymbol": "IF2011.CFFEX"
+    },
+    {
+      "startDate": "2020-12-17",
+      "vtSymbol": "IF2012.CFFEX"
+    },
+    {
+      "startDate": "2021-01-14",
+      "vtSymbol": "IF2101.CFFEX"
+    },
+    {
+      "startDate": "2021-02-18",
+      "vtSymbol": "IF2102.CFFEX"
+    },
+    {
+      "startDate": "2021-03-18",
+      "vtSymbol": "IF2103.CFFEX"
+    },
+    {
+      "startDate": "2021-04-15",
+      "vtSymbol": "IF2104.CFFEX"
+    },
+    {
+      "startDate": "2021-05-20",
+      "vtSymbol": "IF2105.CFFEX"
+    },
+    {
+      "startDate": "2021-06-17",
+      "vtSymbol": "IF2106.CFFEX"
+    },
+    {
+      "startDate": "2021-07-15",
+      "vtSymbol": "IF2107.CFFEX"
+    },
+    {
+      "startDate": "2021-08-19",
+      "vtSymbol": "IF2108.CFFEX"
+    },
+    {
+      "startDate": "2021-09-16",
+      "vtSymbol": "IF2109.CFFEX"
+    },
+    {
+      "startDate": "2021-12-16",
+      "vtSymbol": "IF2112.CFFEX"
+    }
+  ]
+}

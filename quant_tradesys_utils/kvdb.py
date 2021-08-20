@@ -25,6 +25,19 @@ class KeyValueDB(object):
     def __init__(self, path: str):
         self.path = os.path.abspath(path)
 
+    def open(self):
+        raise NotImplementedError()
+
+    def close(self):
+        raise NotImplementedError()
+
+    def __enter__(self):
+        self.open()
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        self.close()
+
     def _decode(self, cnt, is_vec=False):
         cnt = snappy.decompress(cnt)
         if len(cnt) < 4 or cnt[:3] != b'\x7f\x91\x23':
@@ -58,10 +71,10 @@ class KeyValueDB(object):
 
 class FileKeyValueDB(KeyValueDB):
 
-    def __enter__(self):
-        return self
+    def open(self):
+        pass
 
-    def __exit__(self, exc_type, exc_val, exc_tb):
+    def close(self):
         pass
 
     def getKeys(self) -> List[str]:
@@ -101,7 +114,7 @@ class SqliteKeyValueDB(KeyValueDB):
 
     conn = None
 
-    def __enter__(self):
+    def open(self):
         parent_dir = os.path.split(os.path.abspath(self.path))[0]
         if not os.path.isdir(parent_dir):
             os.makedirs(parent_dir, exist_ok=True)
@@ -115,9 +128,8 @@ class SqliteKeyValueDB(KeyValueDB):
                 ');'
             )
             self.conn.commit()
-        return self
 
-    def __exit__(self, exc_type, exc_val, exc_tb):
+    def close(self):
         if self.conn is not None:
             self.conn.close()
             self.conn = None

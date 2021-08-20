@@ -1,0 +1,144 @@
+{
+    "contracts": [
+        {
+            "trader": "trader/simnow-ipwx",
+            "vtSymbol": "IF2108.CFFEX",
+            "symbol": "IF2108",
+            "exchange": "CFFEX",
+            "product": "FUTURES",
+            "name": "沪深300指数2108",
+            "volumeMultiple": 300.0,
+            "priceTick": 0.2,
+            "expireDate": "2021-08-20",
+            "startDeliveryDate": "2021-08-20",
+            "longMarginRatio": 0.11000000000000002,
+            "shortMarginRatio": 0.11000000000000002,
+            "maxMarginSideAlgorithm": true,
+            "commRate": {
+                "trader": "trader/simnow-ipwx",
+                "vtSymbol": "",
+                "symbol": "IF",
+                "exchange": "",
+                "openRatioByMoney": 0.000023,
+                "openRatioByVolume": 0.0,
+                "closeRatioByMoney": 0.000023,
+                "closeRatioByVolume": 0.0,
+                "closeTodayRatioByMoney": 0.00034500000000000004,
+                "closeTodayRatioByVolume": 0.0
+            },
+            "orderCommRate": {
+                "trader": "trader/simnow-ipwx",
+                "vtSymbol": "",
+                "symbol": "IF",
+                "exchange": "",
+                "orderCommByVolume": 1.0,
+                "orderActionCommByVolume": 1.0
+            }
+        },
+        {
+            "trader": "trader/simnow-ipwx",
+            "vtSymbol": "IF2109.CFFEX",
+            "symbol": "IF2109",
+            "exchange": "CFFEX",
+            "product": "FUTURES",
+            "name": "沪深300指数2109",
+            "volumeMultiple": 300.0,
+            "priceTick": 0.2,
+            "expireDate": "2021-09-17",
+            "startDeliveryDate": "2021-09-17",
+            "longMarginRatio": 0.11000000000000002,
+            "shortMarginRatio": 0.11000000000000002,
+            "maxMarginSideAlgorithm": true,
+            "commRate": {
+                "trader": "trader/simnow-ipwx",
+                "vtSymbol": "",
+                "symbol": "IF",
+                "exchange": "",
+                "openRatioByMoney": 0.000023,
+                "openRatioByVolume": 0.0,
+                "closeRatioByMoney": 0.000023,
+                "closeRatioByVolume": 0.0,
+                "closeTodayRatioByMoney": 0.00034500000000000004,
+                "closeTodayRatioByVolume": 0.0
+            },
+            "orderCommRate": {
+                "trader": "trader/simnow-ipwx",
+                "vtSymbol": "",
+                "symbol": "IF",
+                "exchange": "",
+                "orderCommByVolume": 1.0,
+                "orderActionCommByVolume": 1.0
+            }
+        },
+        {
+            "trader": "trader/simnow-ipwx",
+            "vtSymbol": "IF2112.CFFEX",
+            "symbol": "IF2112",
+            "exchange": "CFFEX",
+            "product": "FUTURES",
+            "name": "沪深300指数2112",
+            "volumeMultiple": 300.0,
+            "priceTick": 0.2,
+            "expireDate": "2021-12-17",
+            "startDeliveryDate": "2021-12-17",
+            "longMarginRatio": 0.11000000000000002,
+            "shortMarginRatio": 0.11000000000000002,
+            "maxMarginSideAlgorithm": true,
+            "commRate": {
+                "trader": "trader/simnow-ipwx",
+                "vtSymbol": "",
+                "symbol": "IF",
+                "exchange": "",
+                "openRatioByMoney": 0.000023,
+                "openRatioByVolume": 0.0,
+                "closeRatioByMoney": 0.000023,
+                "closeRatioByVolume": 0.0,
+                "closeTodayRatioByMoney": 0.00034500000000000004,
+                "closeTodayRatioByVolume": 0.0
+            },
+            "orderCommRate": {
+                "trader": "trader/simnow-ipwx",
+                "vtSymbol": "",
+                "symbol": "IF",
+                "exchange": "",
+                "orderCommByVolume": 1.0,
+                "orderActionCommByVolume": 1.0
+            }
+        },
+        {
+            "trader": "trader/simnow-ipwx",
+            "vtSymbol": "IF2203.CFFEX",
+            "symbol": "IF2203",
+            "exchange": "CFFEX",
+            "product": "FUTURES",
+            "name": "股指2203",
+            "volumeMultiple": 300.0,
+            "priceTick": 0.2,
+            "expireDate": "2022-03-18",
+            "startDeliveryDate": "2022-03-18",
+            "longMarginRatio": 0.11000000000000002,
+            "shortMarginRatio": 0.11000000000000002,
+            "maxMarginSideAlgorithm": true,
+            "commRate": {
+                "trader": "trader/simnow-ipwx",
+                "vtSymbol": "",
+                "symbol": "IF",
+                "exchange": "",
+                "openRatioByMoney": 0.000023,
+                "openRatioByVolume": 0.0,
+                "closeRatioByMoney": 0.000023,
+                "closeRatioByVolume": 0.0,
+                "closeTodayRatioByMoney": 0.00034500000000000004,
+                "closeTodayRatioByVolume": 0.0
+            },
+            "orderCommRate": {
+                "trader": "trader/simnow-ipwx",
+                "vtSymbol": "",
+                "symbol": "IF",
+                "exchange": "",
+                "orderCommByVolume": 1.0,
+                "orderActionCommByVolume": 1.0
+            }
+        }
+    ]
+}
