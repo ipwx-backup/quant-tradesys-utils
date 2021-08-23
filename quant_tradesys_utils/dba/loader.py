@@ -1,12 +1,16 @@
+import os
+import time
 from datetime import datetime, date
 from typing import *
 
+import filelock
 import pandas as pd
 
+from ..constants import *
 from .info_reg import info_registry
 from .market_db import *
 
-__all__ = ['resolveVTSymbols', 'loadTicks', 'loadBars']
+__all__ = ['resolveVTSymbols', 'loadTicks', 'loadBars', 'cachedLoadBars']
 
 
 def resolveVTSymbols(vtSymbol: str,
@@ -62,7 +66,7 @@ def loadTicks(vtSymbol: str,
 
 def loadBars(vtSymbol: str,
              freq: Union[BarFreq, str],
-             since: Optional[Union[str, date, datetime]] = '2016-01-01',
+             since: Optional[Union[str, date, datetime]] = EPOCH_DATE,
              until: Optional[Union[str, date, datetime]] = 'today',
              market_db: Optional[MarketDB] = None) -> Optional[pd.DataFrame]:
     lastVTSymbol = None
@@ -109,3 +113,32 @@ def loadBars(vtSymbol: str,
             return pd.DataFrame(ret)
         else:
             return pd.concat(ret, axis=0)
+
+
+def cachedLoadBars(vtSymbol: str, freq: Union[BarFreq, str], cache_dir: Optional[str] = None):
+    if cache_dir is None:
+        cache_dir = os.path.expanduser('~/.cache/quant-tradesys-utils/dba/bar')
+    else:
+        cache_dir = os.path.abspath(cache_dir)
+    cache_file = os.path.join(cache_dir, f'{vtSymbol}_{freq.value if isinstance(freq, BarFreq) else freq}.hdf')
+    lock_file = cache_file + '.lock'
+
+    if not os.path.isdir(cache_dir):
+        os.makedirs(cache_dir, exist_ok=True)
+
+    with filelock.FileLock(lock_file):
+        # after acquiring the lock, re-check the cached file again
+        if os.path.isfile(cache_file):
+            if os.stat(cache_file).st_mtime + HDF_CACHE_TTL > time.time():
+                return pd.read_hdf(cache_file, key='data')
+            os.remove(cache_file)
+
+        # load data
+        df = loadBars(vtSymbol, freq)
+        df.to_hdf(cache_file, key='data')
+
+        # save cache file
+        now_ts = time.time()
+        os.utime(cache_file, (now_ts, now_ts))
+
+    return df

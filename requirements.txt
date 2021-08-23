@@ -1,5 +1,7 @@
+filelock
 msgpack
 pandas
 python-snappy
 PyYAML
+tables
 ujson

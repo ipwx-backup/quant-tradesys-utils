@@ -1,0 +1,2 @@
+EPOCH_DATE = '2016-01-01'
+HDF_CACHE_TTL = 86400  # seconds
