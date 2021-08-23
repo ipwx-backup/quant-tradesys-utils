@@ -199,7 +199,7 @@ class MarketDB(object):
             raise IOError(f'Bar database not exist: {p}')
         return BarDB(p)
 
-    # day factors
+    # day factors955
     def getDayFactorVTSymbols(self, factorName: str, prefix: Optional[str] = None) -> List[str]:
         return list(self._list_symbols(os.path.join(self.root_dir, 'dayFactor', factorName), prefix))
 
