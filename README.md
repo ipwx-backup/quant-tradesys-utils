@@ -7,7 +7,7 @@
 配置 pip 镜像：
 
 ```bash
-pip config set global.index-url https://mirrors.ustc.edu.cn/pypi/web/simple
+pip3 config set global.index-url https://mirrors.ustc.edu.cn/pypi/web/simple
 ```
 
 安装或升级工具包：
