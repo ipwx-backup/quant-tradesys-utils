@@ -10,7 +10,7 @@ __all__ = ['InfoRegistry', 'info_registry']
 class InfoRegistry(object):
 
     def __init__(self):
-        self.root_dir = os.path.join(os.path.split(os.path.abspath(__file__))[0], 'info_reg')
+        self.root_dir = os.path.join(os.path.split(os.path.abspath(__file__))[0], '../data/info_reg')
         self._trading_days = {}
         self._aliases = {}
 

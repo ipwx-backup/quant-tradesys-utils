@@ -7,8 +7,8 @@ from typing import *
 import pandas as pd
 import yaml
 
+from ..utils import *
 from .kvdb import *
-from .utils import *
 
 __all__ = [
     'TickDB',

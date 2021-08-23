@@ -35,6 +35,7 @@ if __name__ == '__main__':
         long_description=__doc__,
         packages=find_packages(
             '.', include=['quant_tradesys_utils', 'quant_tradesys_utils.*']),
+        include_package_data=True,
         zip_safe=False,
         platforms='any',
         install_requires=install_requires,

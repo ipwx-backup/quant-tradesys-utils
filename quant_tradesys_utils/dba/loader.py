@@ -6,7 +6,7 @@ import pandas as pd
 from .info_reg import info_registry
 from .market_db import *
 
-__all__ = ['resolveVTSymbols', 'loadBars']
+__all__ = ['resolveVTSymbols', 'loadTicks', 'loadBars']
 
 
 def resolveVTSymbols(vtSymbol: str,
@@ -17,6 +17,47 @@ def resolveVTSymbols(vtSymbol: str,
         S = info_registry.getRealVTSymbol(vtSymbol, day)
         ret.append((day, S))
     return ret
+
+
+def loadTicks(vtSymbol: str,
+              since: Union[str, date, datetime],
+              until: Union[str, date, datetime],
+              market_db: Optional[MarketDB] = None) -> Optional[pd.DataFrame]:
+    lastVTSymbol = None
+    db = None
+    ret = []
+
+    if market_db is None:
+        market_db = MarketDB()
+
+    try:
+        for day, S in resolveVTSymbols(vtSymbol, since=since, until=until):
+            if S != lastVTSymbol:
+                try:
+                    if db is not None:
+                        db.close()
+                    db = market_db.openTickDBForRead(S)
+                    db.open()
+                except Exception:
+                    db = None
+                lastVTSymbol = S
+
+            if db is not None:
+                df = db.loadTicksDataFrame(day)
+                if df is not None:
+                    if 'provider' in df:
+                        df.drop(columns=['provider'], inplace=True)
+                    if 'vtSymbol' not in df:
+                        df['vtSymbol'] = S
+                    ret.append(df)
+
+    finally:
+        if db is not None:
+            db.close()
+            db = None
+
+    if ret:
+        return pd.concat(ret, axis=0)
 
 
 def loadBars(vtSymbol: str,
