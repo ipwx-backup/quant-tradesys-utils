@@ -61,7 +61,7 @@ def loadTicks(vtSymbol: str,
 
 
 def loadBars(vtSymbol: str,
-             freq: BarFreq,
+             freq: Union[BarFreq, str],
              since: Optional[Union[str, date, datetime]] = '2016-01-01',
              until: Optional[Union[str, date, datetime]] = 'today',
              market_db: Optional[MarketDB] = None) -> Optional[pd.DataFrame]:
@@ -69,6 +69,9 @@ def loadBars(vtSymbol: str,
     db = None
     loadFn = None
     ret = []
+
+    if isinstance(freq, str):
+        freq = BarFreq(freq)
 
     if market_db is None:
         market_db = MarketDB()
