@@ -46,3 +46,11 @@ from quant_tradesys_utils.dba import loadBars
 
 df = loadBars('IF主力', '1min', since='2019-01-01', until='today')
 ```
+
+上面的读取可能会比较慢。这里提供第二种带缓存读取 Bar 数据的方法（但是不能指定起止点）：
+
+```python
+from quant_tradesys_utils.dba import cachedLoadBars
+
+df = cachedLoadBars('IF主力', '1min')
+```
