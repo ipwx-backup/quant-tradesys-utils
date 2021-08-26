@@ -26,7 +26,7 @@ install_requires = [s for s in requirements_list if not s.startswith('git+')]
 
 if __name__ == '__main__':
     setup(
-        name='Quant-TradeSys Utils',
+        name='quant-tradesys-utils',
         version=version,
         url='http://192.168.0.10:12080/ipwx/quant-tradesys-utils/',
         author='Haowen Xu',
