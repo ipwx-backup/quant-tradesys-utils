@@ -114,22 +114,23 @@ def load_backtest_factors(path: str, index_col: Optional[str] = None) -> BackTes
     ext = os.path.splitext(path)[-1]
     if ext == '.hdf':
         df = pd.read_hdf(path)
+        if index_col is not None:
+            df.set_index(index_col, inplace=True)
     elif ext == '.csv':
         df = pd.read_csv(path)
+        if index_col is not None:
+            df.set_index(index_col, inplace=True)
+        else:
+            for col, type_cast in [('dateTime', _parse_datetime), ('date', _parse_date), ('endTs', None)]:
+                if col in df:
+                    if type_cast is not None:
+                        df[col] = df[col].map(type_cast)
+                    df.set_index(col, inplace=True)
+                    break
+            else:
+                raise RuntimeError(f'Cannot infer the index column, `index_col` must be specified.  '
+                                   f'Existing columns: {list(df)}')
     else:
         raise IOError(f'Unsupported file extension: {ext}')
-
-    if index_col is not None:
-        df.set_index(index_col, inplace=True)
-    else:
-        for col, type_cast in [('dateTime', _parse_datetime), ('date', _parse_date), ('endTs', None)]:
-            if col in df:
-                if type_cast is not None:
-                    df[col] = df[col].map(type_cast)
-                df.set_index(col, inplace=True)
-                break
-        else:
-            raise RuntimeError(f'Cannot infer the index column, `index_col` must be specified.  '
-                               f'Existing columns: {list(df)}')
 
     return BackTestFactors(df)
