@@ -72,6 +72,7 @@ class BackTestFactors(object):
 
 
 def load_backtest_factors(path: str, index_col: Optional[str] = None) -> BackTestFactors:
+    # date(time) parsers
     def _parse_datetime(s):
         if isinstance(s, str):
             return datetime.strptime(s, '%Y-%m-%d %H:%M:%S')
@@ -82,12 +83,25 @@ def load_backtest_factors(path: str, index_col: Optional[str] = None) -> BackTes
             return datetime.strptime(s, '%Y-%m-%d').date()
         return s
 
+    # resolve backtest data file
+    if path.startswith('@') and not path.startswith('@/'):
+        data_mappings_s = os.environ.get('QUANT_TRADESYS_BACKTEST_DATA_FILES')
+        if data_mappings_s:
+            data_mappings = {}
+            for s in data_mappings_s.split(','):
+                kv = s.split('=', 1)
+                if len(kv) == 2:
+                    data_mappings[kv[0]] = kv[1]
+            if path in data_mappings:
+                path = data_mappings[path]
+
     if path.startswith('@/'):
         data_dir = os.environ.get('QUANT_TRADESYS_BACKTEST_DATA_DIR')
         if data_dir is None:
             raise RuntimeError('env["QUANT_TRADESYS_BACKTEST_DATA_DIR"] is not specified.')
         path = os.path.join(data_dir, path[2:])
 
+    # read the data file
     ext = os.path.splitext(path)[-1]
     if ext == '.hdf':
         df = pd.read_hdf(path)
