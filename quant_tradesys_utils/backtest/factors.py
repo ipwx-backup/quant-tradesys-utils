@@ -29,7 +29,7 @@ class BackTestFactors(object):
         v = df.index[0]
         if isinstance(v, datetime):
             self._timestamps = np.array([
-                dt.timestamp() * 1000
+                datetime(dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second, dt.microsecond).timestamp() * 1000
                 for dt in df.index
             ])
         elif isinstance(v, date):
