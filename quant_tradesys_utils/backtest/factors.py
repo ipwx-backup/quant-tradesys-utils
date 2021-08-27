@@ -27,15 +27,15 @@ class BackTestFactors(object):
 
         # parse the times
         v = df.index[0]
-        if isinstance(v, date):
-            self._timestamps = np.array([
-                datetime(d.year, d.month, d.day, 4, 30).timestamp() * 1000
-                for d in df.index
-            ])
-        elif isinstance(v, datetime):
+        if isinstance(v, datetime):
             self._timestamps = np.array([
                 dt.timestamp() * 1000
                 for dt in df.index
+            ])
+        elif isinstance(v, date):
+            self._timestamps = np.array([
+                datetime(d.year, d.month, d.day, 4, 30).timestamp() * 1000
+                for d in df.index
             ])
         elif isinstance(v, (int, float, np.int64)):
             self._timestamps = df.index
