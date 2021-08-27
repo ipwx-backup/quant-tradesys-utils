@@ -50,13 +50,14 @@ class BackTestFactors(object):
     def __getattr__(self, item):
         return self._row[item]
 
+    @property
     def original_df(self) -> pd.DataFrame:
         return self._df
 
     def move_forward(self, now):
         # get the current timestamp
         if DateTime is not None and isinstance(now, DateTime):
-            now = now.timestamp()
+            now = now.timestamp
         elif isinstance(now, datetime):
             now = now.timestamp() * 1000
         now = int(now + 500) // 1000 * 1000  # round to second
