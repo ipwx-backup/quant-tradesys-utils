@@ -86,6 +86,11 @@ def load_backtest_factors(path: str, index_col: Optional[str] = None) -> BackTes
     # resolve backtest data file
     if path.startswith('@') and not path.startswith('@/'):
         data_mappings_s = os.environ.get('QUANT_TRADESYS_BACKTEST_DATA_FILES')
+        if data_mappings_s is None:
+            raise RuntimeError(
+                f'env["QUANT_TRADESYS_BACKTEST_DATA_FILES"] is not specified, '
+                f'thus the special path cannot be resolved: {path!r}.'
+            )
         if data_mappings_s:
             data_mappings = {}
             for s in data_mappings_s.split(','):
@@ -98,7 +103,10 @@ def load_backtest_factors(path: str, index_col: Optional[str] = None) -> BackTes
     if path.startswith('@/'):
         data_dir = os.environ.get('QUANT_TRADESYS_BACKTEST_DATA_DIR')
         if data_dir is None:
-            raise RuntimeError('env["QUANT_TRADESYS_BACKTEST_DATA_DIR"] is not specified.')
+            raise RuntimeError(
+                f'env["QUANT_TRADESYS_BACKTEST_DATA_DIR"] is not specified, '
+                f'thus the special path cannot be resolved: {path!r}.'
+            )
         path = os.path.join(data_dir, path[2:])
 
     # read the data file
