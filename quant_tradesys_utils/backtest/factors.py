@@ -130,6 +130,6 @@ def load_backtest_factors(path: str, index_col: Optional[str] = None) -> BackTes
                 raise RuntimeError(f'Cannot infer the index column, `index_col` must be specified.  '
                                    f'Existing columns: {list(df)}')
     else:
-        raise IOError(f'Unsupported file extension: {ext}')
+        raise IOError(f'Cannot load file: {path}')
 
     return BackTestFactors(df)
