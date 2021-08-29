@@ -1,3 +1,4 @@
+import json
 import os
 from datetime import datetime, date
 from typing import *
@@ -86,20 +87,18 @@ def load_backtest_factors(path: str, index_col: Optional[str] = None) -> BackTes
 
     # resolve backtest data file
     if path.startswith('@') and not path.startswith('@/'):
-        data_mappings_s = os.environ.get('QUANT_TRADESYS_BACKTEST_DATA_FILES')
-        if data_mappings_s is None:
-            raise RuntimeError(
-                f'env["QUANT_TRADESYS_BACKTEST_DATA_FILES"] is not specified, '
-                f'thus the special path cannot be resolved: {path!r}.'
-            )
-        if data_mappings_s:
-            data_mappings = {}
-            for s in data_mappings_s.split(','):
-                kv = s.split('=', 1)
-                if len(kv) == 2:
-                    data_mappings[kv[0]] = kv[1]
+        data_mappings_file = os.environ.get('QUANT_TRADESYS_BACKTEST_DATA_MAPPING_FILE')
+        if data_mappings_file is not None and os.path.isfile(data_mappings_file):
+            with open(data_mappings_file, 'r', encoding='utf-8') as f:
+                data_mappings = json.loads(f.read())
             if path in data_mappings:
                 path = data_mappings[path]
+        else:
+            raise RuntimeError(
+                f'env["QUANT_TRADESYS_BACKTEST_DATA_MAPPING_FILE"] (equal to {data_mappings_file!r}) '
+                f'is not specified or does not exist, '
+                f'thus the special path cannot be resolved: {path!r}.'
+            )
 
     if path.startswith('@/'):
         data_dir = os.environ.get('QUANT_TRADESYS_BACKTEST_DATA_DIR')
