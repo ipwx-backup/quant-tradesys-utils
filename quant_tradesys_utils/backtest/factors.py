@@ -27,15 +27,15 @@ class BackTestFactors(object):
 
         # parse the times
         v = df.index[0]
-        if isinstance(v, date):
+        if isinstance(v, datetime):
+            self._timestamps = np.array([
+                datetime(dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second, dt.microsecond).timestamp() * 1000
+                for dt in df.index
+            ])
+        elif isinstance(v, date):
             self._timestamps = np.array([
                 datetime(d.year, d.month, d.day, 4, 30).timestamp() * 1000
                 for d in df.index
-            ])
-        elif isinstance(v, datetime):
-            self._timestamps = np.array([
-                dt.timestamp() * 1000
-                for dt in df.index
             ])
         elif isinstance(v, (int, float, np.int64)):
             self._timestamps = df.index
@@ -50,13 +50,14 @@ class BackTestFactors(object):
     def __getattr__(self, item):
         return self._row[item]
 
+    @property
     def original_df(self) -> pd.DataFrame:
         return self._df
 
     def move_forward(self, now):
         # get the current timestamp
         if DateTime is not None and isinstance(now, DateTime):
-            now = now.timestamp()
+            now = now.timestamp
         elif isinstance(now, datetime):
             now = now.timestamp() * 1000
         now = int(now + 500) // 1000 * 1000  # round to second
@@ -72,6 +73,7 @@ class BackTestFactors(object):
 
 
 def load_backtest_factors(path: str, index_col: Optional[str] = None) -> BackTestFactors:
+    # date(time) parsers
     def _parse_datetime(s):
         if isinstance(s, str):
             return datetime.strptime(s, '%Y-%m-%d %H:%M:%S')
@@ -82,31 +84,53 @@ def load_backtest_factors(path: str, index_col: Optional[str] = None) -> BackTes
             return datetime.strptime(s, '%Y-%m-%d').date()
         return s
 
+    # resolve backtest data file
+    if path.startswith('@') and not path.startswith('@/'):
+        data_mappings_s = os.environ.get('QUANT_TRADESYS_BACKTEST_DATA_FILES')
+        if data_mappings_s is None:
+            raise RuntimeError(
+                f'env["QUANT_TRADESYS_BACKTEST_DATA_FILES"] is not specified, '
+                f'thus the special path cannot be resolved: {path!r}.'
+            )
+        if data_mappings_s:
+            data_mappings = {}
+            for s in data_mappings_s.split(','):
+                kv = s.split('=', 1)
+                if len(kv) == 2:
+                    data_mappings[kv[0]] = kv[1]
+            if path in data_mappings:
+                path = data_mappings[path]
+
     if path.startswith('@/'):
         data_dir = os.environ.get('QUANT_TRADESYS_BACKTEST_DATA_DIR')
         if data_dir is None:
-            raise RuntimeError('env["QUANT_TRADESYS_BACKTEST_DATA_DIR"] is not specified.')
+            raise RuntimeError(
+                f'env["QUANT_TRADESYS_BACKTEST_DATA_DIR"] is not specified, '
+                f'thus the special path cannot be resolved: {path!r}.'
+            )
         path = os.path.join(data_dir, path[2:])
 
+    # read the data file
     ext = os.path.splitext(path)[-1]
     if ext == '.hdf':
         df = pd.read_hdf(path)
+        if index_col is not None:
+            df.set_index(index_col, inplace=True)
     elif ext == '.csv':
         df = pd.read_csv(path)
+        if index_col is not None:
+            df.set_index(index_col, inplace=True)
+        else:
+            for col, type_cast in [('dateTime', _parse_datetime), ('date', _parse_date), ('endTs', None)]:
+                if col in df:
+                    if type_cast is not None:
+                        df[col] = df[col].map(type_cast)
+                    df.set_index(col, inplace=True)
+                    break
+            else:
+                raise RuntimeError(f'Cannot infer the index column, `index_col` must be specified.  '
+                                   f'Existing columns: {list(df)}')
     else:
         raise IOError(f'Unsupported file extension: {ext}')
-
-    if index_col is not None:
-        df.set_index(index_col, inplace=True)
-    else:
-        for col, type_cast in [('dateTime', _parse_datetime), ('date', _parse_date), ('endTs', None)]:
-            if col in df:
-                if type_cast is not None:
-                    df[col] = df[col].map(type_cast)
-                df.set_index(col, inplace=True)
-                break
-        else:
-            raise RuntimeError(f'Cannot infer the index column, `index_col` must be specified.  '
-                               f'Existing columns: {list(df)}')
 
     return BackTestFactors(df)
