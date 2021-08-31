@@ -1,3 +1,4 @@
+import math
 import os
 import re
 from datetime import date, datetime
@@ -24,6 +25,9 @@ class TickDB(FileKeyValueDB):
 
     def _process_tick(self, r):
         r['dateTime'] = datetime.fromtimestamp(r['dateTime'] * 0.001)
+        for col in ('tickVolume',):
+            if r[col] is None:
+                r[col] = math.nan
         return ObjectDict(r)
 
     def getDays(self) -> List[date]:
