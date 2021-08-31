@@ -2,9 +2,11 @@ pipeline {
   agent any
 
   stages {
-    stage('Build') {
+    stage('deploy') {
       steps {
-        echo "No op"
+        sh './ci-scripts/deploy.sh quant-tradesys-api'
+        sh './ci-scripts/deploy.sh quant-tradesys-testbed1'
+        sh './ci-scripts/deploy.sh quant-tradesys-pipeline'
       }
     }
   }
