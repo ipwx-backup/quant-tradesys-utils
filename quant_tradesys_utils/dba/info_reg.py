@@ -47,6 +47,24 @@ class InfoRegistry(object):
                         return total_trading_secs
         raise Exception(f"vtSymbol {vtSymbol} not found in database.")
 
+    def getNumBarsPerDay(self, vtSymbol: str, freq: str):
+        total_secs = self.getTradingTime(vtSymbol)
+        if freq[-1] == 's':
+            multiples = 1
+            num = int(freq[:-1])
+        elif freq[-3:] == 'min':
+            multiples = 60
+            num = int(freq[:-3])
+        elif freq[-1] == 'h':
+            multiples = 3600
+            num = int(freq[:-1])
+        elif freq[-1] == 'd':
+            multiples = total_secs
+            num = int(freq[:-1])
+        else:
+            raise Exception(f'unsupported frequency {freq}.')
+        return int(total_secs/(num*multiples))
+
     def getTradingDays(self,
                        exchange: str = 'CFFEX',
                        since: Optional[Union[datetime, date, str]] = None,
