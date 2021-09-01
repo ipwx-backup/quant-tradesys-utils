@@ -3,21 +3,33 @@ pipeline {
 
   stages {
     stage('deploy quant-tradesys-api') {
+      when {
+        branch 'master'
+      }
       steps {
         sh './ci-scripts/deploy.sh quant-tradesys-api'
       }
     }
     stage('deploy quant-tradesys-testbed1') {
+      when {
+        branch 'master'
+      }
       steps {
         sh './ci-scripts/deploy.sh quant-tradesys-testbed1'
       }
     }
     stage('deploy quant-tradesys-testbed-ui') {
+      when {
+        branch 'master'
+      }
       steps {
         sh './ci-scripts/deploy.sh quant-tradesys-testbed-ui'
       }
     }
     stage('deploy quant-tradesys-pipeline') {
+      when {
+        branch 'master'
+      }
       steps {
         sh './ci-scripts/deploy.sh quant-tradesys-pipeline'
       }
