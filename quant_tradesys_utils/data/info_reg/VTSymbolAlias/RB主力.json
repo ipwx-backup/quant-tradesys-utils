@@ -27,10 +27,6 @@
     },
     {
       "startDate": "2009-12-24",
-      "vtSymbol": "RB1003.SHFE"
-    },
-    {
-      "startDate": "2010-02-12",
       "vtSymbol": "RB1005.SHFE"
     },
     {
@@ -39,42 +35,14 @@
     },
     {
       "startDate": "2010-05-21",
-      "vtSymbol": "RB1008.SHFE"
-    },
-    {
-      "startDate": "2010-05-24",
-      "vtSymbol": "RB1009.SHFE"
-    },
-    {
-      "startDate": "2010-06-04",
       "vtSymbol": "RB1010.SHFE"
     },
     {
       "startDate": "2010-09-13",
-      "vtSymbol": "RB1011.SHFE"
-    },
-    {
-      "startDate": "2010-09-20",
-      "vtSymbol": "RB1012.SHFE"
-    },
-    {
-      "startDate": "2010-09-21",
       "vtSymbol": "RB1101.SHFE"
     },
     {
       "startDate": "2010-12-23",
-      "vtSymbol": "RB1102.SHFE"
-    },
-    {
-      "startDate": "2010-12-24",
-      "vtSymbol": "RB1103.SHFE"
-    },
-    {
-      "startDate": "2011-01-07",
-      "vtSymbol": "RB1104.SHFE"
-    },
-    {
-      "startDate": "2011-01-10",
       "vtSymbol": "RB1105.SHFE"
     },
     {
@@ -87,34 +55,14 @@
     },
     {
       "startDate": "2011-06-23",
-      "vtSymbol": "RB1109.SHFE"
-    },
-    {
-      "startDate": "2011-06-24",
       "vtSymbol": "RB1110.SHFE"
     },
     {
       "startDate": "2011-09-16",
-      "vtSymbol": "RB1111.SHFE"
-    },
-    {
-      "startDate": "2011-09-29",
       "vtSymbol": "RB1201.SHFE"
     },
     {
       "startDate": "2011-12-20",
-      "vtSymbol": "RB1202.SHFE"
-    },
-    {
-      "startDate": "2012-01-17",
-      "vtSymbol": "RB1203.SHFE"
-    },
-    {
-      "startDate": "2012-01-19",
-      "vtSymbol": "RB1204.SHFE"
-    },
-    {
-      "startDate": "2012-01-20",
       "vtSymbol": "RB1205.SHFE"
     },
     {
@@ -131,30 +79,14 @@
     },
     {
       "startDate": "2012-06-25",
-      "vtSymbol": "RB1209.SHFE"
-    },
-    {
-      "startDate": "2012-06-26",
       "vtSymbol": "RB1210.SHFE"
     },
     {
       "startDate": "2012-09-14",
-      "vtSymbol": "RB1211.SHFE"
-    },
-    {
-      "startDate": "2012-10-24",
       "vtSymbol": "RB1301.SHFE"
     },
     {
       "startDate": "2012-12-19",
-      "vtSymbol": "RB1302.SHFE"
-    },
-    {
-      "startDate": "2013-01-18",
-      "vtSymbol": "RB1303.SHFE"
-    },
-    {
-      "startDate": "2013-01-31",
       "vtSymbol": "RB1305.SHFE"
     },
     {
@@ -163,38 +95,14 @@
     },
     {
       "startDate": "2013-05-21",
-      "vtSymbol": "RB1307.SHFE"
-    },
-    {
-      "startDate": "2013-06-06",
-      "vtSymbol": "RB1309.SHFE"
-    },
-    {
-      "startDate": "2013-06-07",
       "vtSymbol": "RB1310.SHFE"
     },
     {
       "startDate": "2013-09-12",
-      "vtSymbol": "RB1311.SHFE"
-    },
-    {
-      "startDate": "2013-09-16",
-      "vtSymbol": "RB1312.SHFE"
-    },
-    {
-      "startDate": "2013-09-17",
       "vtSymbol": "RB1401.SHFE"
     },
     {
       "startDate": "2013-12-23",
-      "vtSymbol": "RB1402.SHFE"
-    },
-    {
-      "startDate": "2014-01-17",
-      "vtSymbol": "RB1403.SHFE"
-    },
-    {
-      "startDate": "2014-02-21",
       "vtSymbol": "RB1405.SHFE"
     },
     {
@@ -203,34 +111,14 @@
     },
     {
       "startDate": "2014-05-22",
-      "vtSymbol": "RB1407.SHFE"
-    },
-    {
-      "startDate": "2014-06-23",
-      "vtSymbol": "RB1409.SHFE"
-    },
-    {
-      "startDate": "2014-06-24",
       "vtSymbol": "RB1410.SHFE"
     },
     {
       "startDate": "2014-09-16",
-      "vtSymbol": "RB1411.SHFE"
-    },
-    {
-      "startDate": "2014-10-24",
       "vtSymbol": "RB1501.SHFE"
     },
     {
       "startDate": "2014-12-22",
-      "vtSymbol": "RB1502.SHFE"
-    },
-    {
-      "startDate": "2015-01-19",
-      "vtSymbol": "RB1503.SHFE"
-    },
-    {
-      "startDate": "2015-02-13",
       "vtSymbol": "RB1505.SHFE"
     },
     {
@@ -239,34 +127,14 @@
     },
     {
       "startDate": "2015-05-22",
-      "vtSymbol": "RB1507.SHFE"
-    },
-    {
-      "startDate": "2015-06-23",
-      "vtSymbol": "RB1509.SHFE"
-    },
-    {
-      "startDate": "2015-06-24",
       "vtSymbol": "RB1510.SHFE"
     },
     {
       "startDate": "2015-09-16",
-      "vtSymbol": "RB1511.SHFE"
-    },
-    {
-      "startDate": "2015-10-23",
       "vtSymbol": "RB1601.SHFE"
     },
     {
       "startDate": "2015-12-23",
-      "vtSymbol": "RB1602.SHFE"
-    },
-    {
-      "startDate": "2016-01-15",
-      "vtSymbol": "RB1603.SHFE"
-    },
-    {
-      "startDate": "2016-02-22",
       "vtSymbol": "RB1605.SHFE"
     },
     {
@@ -275,34 +143,14 @@
     },
     {
       "startDate": "2016-05-20",
-      "vtSymbol": "RB1607.SHFE"
-    },
-    {
-      "startDate": "2016-06-23",
-      "vtSymbol": "RB1609.SHFE"
-    },
-    {
-      "startDate": "2016-06-24",
       "vtSymbol": "RB1610.SHFE"
     },
     {
       "startDate": "2016-09-14",
-      "vtSymbol": "RB1611.SHFE"
-    },
-    {
-      "startDate": "2016-10-18",
       "vtSymbol": "RB1701.SHFE"
     },
     {
       "startDate": "2016-12-22",
-      "vtSymbol": "RB1702.SHFE"
-    },
-    {
-      "startDate": "2017-01-17",
-      "vtSymbol": "RB1703.SHFE"
-    },
-    {
-      "startDate": "2017-02-21",
       "vtSymbol": "RB1705.SHFE"
     },
     {
@@ -311,34 +159,14 @@
     },
     {
       "startDate": "2017-05-22",
-      "vtSymbol": "RB1707.SHFE"
-    },
-    {
-      "startDate": "2017-06-23",
-      "vtSymbol": "RB1709.SHFE"
-    },
-    {
-      "startDate": "2017-06-26",
       "vtSymbol": "RB1710.SHFE"
     },
     {
       "startDate": "2017-09-15",
-      "vtSymbol": "RB1711.SHFE"
-    },
-    {
-      "startDate": "2017-10-10",
       "vtSymbol": "RB1801.SHFE"
     },
     {
       "startDate": "2017-12-21",
-      "vtSymbol": "RB1802.SHFE"
-    },
-    {
-      "startDate": "2018-01-11",
-      "vtSymbol": "RB1803.SHFE"
-    },
-    {
-      "startDate": "2018-02-14",
       "vtSymbol": "RB1805.SHFE"
     },
     {
@@ -347,34 +175,14 @@
     },
     {
       "startDate": "2018-05-24",
-      "vtSymbol": "RB1807.SHFE"
-    },
-    {
-      "startDate": "2018-06-22",
-      "vtSymbol": "RB1809.SHFE"
-    },
-    {
-      "startDate": "2018-06-25",
       "vtSymbol": "RB1810.SHFE"
     },
     {
       "startDate": "2018-09-13",
-      "vtSymbol": "RB1811.SHFE"
-    },
-    {
-      "startDate": "2018-10-24",
       "vtSymbol": "RB1901.SHFE"
     },
     {
       "startDate": "2018-12-20",
-      "vtSymbol": "RB1902.SHFE"
-    },
-    {
-      "startDate": "2018-12-24",
-      "vtSymbol": "RB1903.SHFE"
-    },
-    {
-      "startDate": "2019-02-21",
       "vtSymbol": "RB1905.SHFE"
     },
     {
@@ -383,34 +191,14 @@
     },
     {
       "startDate": "2019-05-22",
-      "vtSymbol": "RB1907.SHFE"
-    },
-    {
-      "startDate": "2019-06-21",
-      "vtSymbol": "RB1909.SHFE"
-    },
-    {
-      "startDate": "2019-06-24",
       "vtSymbol": "RB1910.SHFE"
     },
     {
       "startDate": "2019-09-16",
-      "vtSymbol": "RB1911.SHFE"
-    },
-    {
-      "startDate": "2019-10-24",
       "vtSymbol": "RB2001.SHFE"
     },
     {
       "startDate": "2019-12-23",
-      "vtSymbol": "RB2002.SHFE"
-    },
-    {
-      "startDate": "2020-01-10",
-      "vtSymbol": "RB2003.SHFE"
-    },
-    {
-      "startDate": "2020-02-21",
       "vtSymbol": "RB2005.SHFE"
     },
     {
@@ -419,30 +207,18 @@
     },
     {
       "startDate": "2020-05-06",
-      "vtSymbol": "RB2007.SHFE"
-    },
-    {
-      "startDate": "2020-06-19",
       "vtSymbol": "RB2009.SHFE"
     },
     {
-      "startDate": "2020-06-22",
+      "startDate": "2020-05-07",
       "vtSymbol": "RB2010.SHFE"
     },
     {
       "startDate": "2020-09-15",
-      "vtSymbol": "RB2011.SHFE"
-    },
-    {
-      "startDate": "2020-10-22",
       "vtSymbol": "RB2101.SHFE"
     },
     {
       "startDate": "2020-12-23",
-      "vtSymbol": "RB2103.SHFE"
-    },
-    {
-      "startDate": "2021-02-19",
       "vtSymbol": "RB2105.SHFE"
     },
     {
@@ -458,7 +234,7 @@
       "vtSymbol": "RB2109.SHFE"
     },
     {
-      "startDate": "2021-06-08",
+      "startDate": "2021-05-13",
       "vtSymbol": "RB2110.SHFE"
     },
     {

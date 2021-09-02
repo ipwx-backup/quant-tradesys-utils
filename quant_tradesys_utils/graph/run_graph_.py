@@ -3,7 +3,7 @@ from typing import *
 import numpy as np
 import pandas as pd
 
-from .split_by_day_ import split_by_day
+from ..utils import split_by_day
 
 try:
     from quant_xpress import Graph, GraphDef, Named
