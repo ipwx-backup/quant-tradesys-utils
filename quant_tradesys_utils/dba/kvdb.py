@@ -62,7 +62,7 @@ class KeyValueDB(object):
     def getKeys(self) -> List[str]:
         raise NotImplementedError()
 
-    def getValue(self, key: Union[str, bytes, date]) -> bytes:
+    def getValue(self, key: Union[str, bytes, date]) -> Optional[bytes]:
         raise NotImplementedError()
 
     def putValue(self, key: Union[str, bytes, date], value: Union[str, bytes]):
@@ -91,14 +91,16 @@ class FileKeyValueDB(KeyValueDB):
         r.sort()
         return r
 
-    def getValue(self, key: Union[str, bytes, date]) -> bytes:
+    def getValue(self, key: Union[str, bytes, date]) -> Optional[bytes]:
         if isinstance(key, date):
             key = datetime.strftime(key, '%Y-%m-%d')
         if isinstance(key, bytes):
             key = key.decode('utf-8')
 
-        with open(os.path.join(self.path, f'{key}.bin'), 'rb') as f:
-            return f.read()
+        p = os.path.join(self.path, f'{key}.bin')
+        if os.path.isfile(p):
+            with open(p, 'rb') as f:
+                return f.read()
 
     def putValue(self, key: Union[str, bytes, date], value: Union[str, bytes]):
         if isinstance(key, date):
@@ -163,7 +165,7 @@ class SqliteKeyValueDB(KeyValueDB):
                 )
             ]
 
-    def getValue(self, key: Union[str, bytes, date]) -> bytes:
+    def getValue(self, key: Union[str, bytes, date]) -> Optional[bytes]:
         if isinstance(key, date):
             key = datetime.strftime(key, '%Y-%m-%d')
         if isinstance(key, str):

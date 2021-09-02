@@ -25,7 +25,7 @@ class TickDB(FileKeyValueDB):
 
     def _process_tick(self, r):
         r['dateTime'] = datetime.fromtimestamp(r['dateTime'] * 0.001)
-        for col in ('tickVolume',):
+        for col in r:
             if r[col] is None:
                 r[col] = math.nan
         return ObjectDict(r)
@@ -75,6 +75,9 @@ class BarDB(SqliteKeyValueDB):
 
     def _process_bar(self, r):
         r['dateTime'] = datetime.fromtimestamp(r['endTs'] * 0.001)
+        for col in r:
+            if r[col] is None:
+                r[col] = math.nan
         return ObjectDict(r)
 
     def getDays(self) -> List[date]:
