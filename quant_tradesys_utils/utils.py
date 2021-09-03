@@ -21,7 +21,7 @@ class ObjectDict(dict):
 
 
 def getVTSymbolPrefix(vtSymbol):
-    m = re.match(f'^([A-Za-z]+).*', vtSymbol)
+    m = re.match(f'^([A-Za-z]{1,2}).*', vtSymbol)
     if m:
         return m.group(1)
     return vtSymbol
@@ -32,7 +32,7 @@ def split_by_day(df: pd.DataFrame) -> List[pd.DataFrame]:
     times = np.array(df.index.map(lambda o: o.time()))
 
     break_pos = np.where(
-        ((dates[:-1] != dates[1:]) & (times[:-1] < time(17, 0))) |
+        ((dates[:-1] != dates[1:]) & (times[:-1] < time(17, 0)) & (times[:-1] > time(7, 0))) |
         ((times[:-1] < time(17, 0)) & (times[1:] > time(19, 0)))
     )[0]
 

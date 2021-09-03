@@ -2,6 +2,12 @@ pipeline {
   agent any
 
   stages {
+    stage('test') {
+      steps {
+        sh 'pip3 install -r requirements-dev.txt'
+        sh 'pytest .'
+      }
+    }
     stage('deploy quant-tradesys-api') {
       when {
         branch 'master'
