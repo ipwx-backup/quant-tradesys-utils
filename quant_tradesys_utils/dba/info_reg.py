@@ -1,8 +1,12 @@
 import bisect
-import json
+import ujson as json
 import os
 from datetime import date, datetime
+import time
 from typing import *
+
+from ..utils import getVTSymbolPrefix
+
 
 __all__ = ['InfoRegistry', 'info_registry']
 
@@ -22,6 +26,44 @@ class InfoRegistry(object):
         if isinstance(day, datetime):
             day = day.date()
         return day
+
+    def getTradingTotalSeconds(self, vtSymbol: str):
+        def get_total_secs(tradingTimes):
+            _str_to_time = lambda x: time.mktime(time.strptime(x, "%H:%M:%S"))
+            total_seconds = 0.0
+            for timespan in tradingTimes:
+                dt = _str_to_time(timespan['end']) - _str_to_time(timespan['start'])
+                total_seconds += dt
+            return total_seconds
+
+        symbol = getVTSymbolPrefix(vtSymbol)
+        fpath = os.path.join(self.root_dir, f'VTSymbolTime/{symbol}.json')
+        if os.path.isfile(fpath):
+            with open(fpath, 'r', encoding='utf-8') as f:
+                items = json.loads(f.read())['items']
+                for item in items:
+                    if item['vtSymbol'] == vtSymbol:
+                        total_trading_secs = get_total_secs(item['tradingTimes'])
+                        return total_trading_secs
+        raise Exception(f"vtSymbol {vtSymbol} not found in database.")
+
+    def getEstimatedNumBarsPerDay(self, vtSymbol: str, freq: str):
+        total_secs = self.getTradingTotalSeconds(vtSymbol)
+        if freq[-1] == 's':
+            multiples = 1
+            num = int(freq[:-1])
+        elif freq[-3:] == 'min':
+            multiples = 60
+            num = int(freq[:-3])
+        elif freq[-1] == 'h':
+            multiples = 3600
+            num = int(freq[:-1])
+        elif freq[-1] == 'd':
+            multiples = total_secs
+            num = int(freq[:-1])
+        else:
+            raise Exception(f'unsupported frequency {freq}.')
+        return int(total_secs/(num*multiples))
 
     def getTradingDays(self,
                        exchange: str = 'CFFEX',
