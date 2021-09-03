@@ -6,18 +6,27 @@ from typing import *
 
 import msgpack
 import snappy
-import ujson
+import ujson as json
 
 __all__ = [
     'SqliteKeyValueDB',
-    'FileKeyValueDB',
+    'EnhancedSqliteKeyValueDB',
+    'FileKeyValueDB'
 ]
 
 
-_json_loads = lambda cnt: ujson.loads(cnt.decode('utf-8'))
+_json_loads = lambda cnt: json.loads(cnt.decode('utf-8'))
 _msgpack_loads = msgpack.loads
-_json_dumps = lambda obj: ujson.dumps(obj).encode('utf-8')
+_json_dumps = lambda obj: json.dumps(obj).encode('utf-8')
 _msgpack_dumps = msgpack.dumps
+T = TypeVar('T', str, bytes, date)
+
+def _toByte(key: Union[str, bytes, date]):
+    if isinstance(key, date):
+        key = datetime.strftime(key, '%Y-%m-%d')
+    if isinstance(key, str):
+        key = key.encode('utf-8')
+    return key
 
 
 class KeyValueDB(object):
@@ -38,25 +47,32 @@ class KeyValueDB(object):
     def __exit__(self, exc_type, exc_val, exc_tb):
         self.close()
 
-    def _decode(self, cnt, is_vec=False):
+    @staticmethod
+    def _decode(cnt, is_vec=False):
         cnt = snappy.decompress(cnt)
         if len(cnt) < 4 or cnt[:3] != b'\x7f\x91\x23':
             raise ValueError('Value malformed')
         mode = int(cnt[3])
         if mode == 1:
             payload = _msgpack_loads(cnt[4:])
-        else:
+        elif mode == 2:
             payload = _json_loads(cnt[4:])
+        elif mode == 3: # bytes to str
+            payload = cnt[4:].decode('utf-8')
+            is_vec = False
         if is_vec:
             fields = payload['fields']
             payload = [{f: o[i] for i, f in enumerate(fields)} for o in payload['items']]
         return payload
 
-    def _encode(self, obj, serializer='json'):
+    @staticmethod
+    def _encode(obj, serializer='json'):
         if serializer == 'msgpack':
             s = b'\x7f\x91\x23\x01' + _msgpack_dumps(obj)
-        else:
+        elif serializer == 'json':
             s = b'\x7f\x91\x23\x02' + _json_dumps(obj)
+        elif serializer == 'raw':
+            s = b'\x7f\x91\x23\x03' + bytes(obj, encoding='utf-8')
         return snappy.compress(s)
 
     def getKeys(self) -> List[str]:
@@ -191,4 +207,81 @@ class SqliteKeyValueDB(KeyValueDB):
                 f'INSERT OR REPLACE INTO "{self.table_name}" ("key", "value") VALUES (:k, :v)',
                 {'k': key, 'v': value}
             )
+            self.conn.commit()
+
+
+class EnhancedSqliteKeyValueDB(SqliteKeyValueDB):
+    '''
+    Enhanced SqliteKeyValueDB with batch load/save
+    and version management.
+    '''
+    def __init__(self, path: str, table_name: str='data', version: Optional[str] = None):
+        super().__init__(path, self.switch_table(table_name, version))
+        self.version = version
+
+    def switch_table(self, table_name, version: Optional[str] = None):
+        self.table_name = table_name+f'_{version}' if version is not None else table_name
+        return self.table_name
+
+    def open(self, auto_create=True):
+        parent_dir = os.path.split(os.path.abspath(self.path))[0]
+        if not os.path.isdir(parent_dir):
+            os.makedirs(parent_dir, exist_ok=True)
+        self.conn = sqlite3.connect(self.path)
+        self.conn.text_factory = bytes
+        if not auto_create:
+            return
+        with self._scoped_cursor() as cur:
+            cur.execute(
+                f'CREATE TABLE IF NOT EXISTS "{self.table_name}" ('
+                '  "key" VARCHAR PRIMARY KEY,'
+                '  "value" BLOB'
+                ');'
+            )
+            self.conn.commit()
+
+    def create(self):
+        with self._scoped_cursor() as cur:
+            cur.execute(
+                f'CREATE TABLE IF NOT EXISTS "{self.table_name}" ('
+                '  "key" VARCHAR PRIMARY KEY,'
+                '  "value" BLOB'
+                ');'
+            )
+            self.conn.commit()
+
+    def getVersion(self) -> str:
+        return self.version
+
+    def getValues(self, key_s: T, key_e: T) -> List[bytes]:
+        key_s = _toByte(key_s)
+        key_e = _toByte(key_e)
+        res = []
+        with self._scoped_cursor() as cur:
+            sql_string = f"SELECT value FROM '{self.table_name}' \
+                WHERE key >= X'{key_s.hex()}' and key <= X'{key_e.hex()}'"
+            sql_string += 'ORDER BY key ASC'
+            cur.execute(sql_string)
+            for row in cur:
+                res.append(row[0])
+        return res
+
+    def putValues(self, keys: Sequence[T], values: Sequence[bytes]):
+        assert len(keys) == len(values)
+        to_insert = []
+        for i, key in enumerate(keys):
+            bk = _toByte(key)
+            value = values[i]
+            assert isinstance(value, bytes)
+            to_insert.append((bk, value))
+
+        with self._scoped_cursor() as cur:
+            sql_string = f'INSERT OR REPLACE INTO "{self.table_name}" (key, value) VALUES (?, ?);'
+            cur.executemany(sql_string, to_insert)
+            self.conn.commit()
+
+    def clear(self):
+        with self._scoped_cursor() as cur:
+            sql_string = f'DROP TABLE IF EXISTS "{self.table_name}";'
+            cur.execute(sql_string)
             self.conn.commit()
