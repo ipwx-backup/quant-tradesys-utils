@@ -19,7 +19,9 @@ _json_loads = lambda cnt: json.loads(cnt.decode('utf-8'))
 _msgpack_loads = msgpack.loads
 _json_dumps = lambda obj: json.dumps(obj).encode('utf-8')
 _msgpack_dumps = msgpack.dumps
-T = TypeVar('T', str, bytes, date)
+
+KeyType = Union[str, bytes, date]
+
 
 def _toByte(key: Union[str, bytes, date]):
     if isinstance(key, date):
@@ -78,7 +80,7 @@ class KeyValueDB(object):
     def getKeys(self) -> List[str]:
         raise NotImplementedError()
 
-    def getValue(self, key: Union[str, bytes, date]) -> bytes:
+    def getValue(self, key: Union[str, bytes, date]) -> Optional[bytes]:
         raise NotImplementedError()
 
     def putValue(self, key: Union[str, bytes, date], value: Union[str, bytes]):
@@ -107,14 +109,16 @@ class FileKeyValueDB(KeyValueDB):
         r.sort()
         return r
 
-    def getValue(self, key: Union[str, bytes, date]) -> bytes:
+    def getValue(self, key: Union[str, bytes, date]) -> Optional[bytes]:
         if isinstance(key, date):
             key = datetime.strftime(key, '%Y-%m-%d')
         if isinstance(key, bytes):
             key = key.decode('utf-8')
 
-        with open(os.path.join(self.path, f'{key}.bin'), 'rb') as f:
-            return f.read()
+        p = os.path.join(self.path, f'{key}.bin')
+        if os.path.isfile(p):
+            with open(p, 'rb') as f:
+                return f.read()
 
     def putValue(self, key: Union[str, bytes, date], value: Union[str, bytes]):
         if isinstance(key, date):
@@ -179,7 +183,7 @@ class SqliteKeyValueDB(KeyValueDB):
                 )
             ]
 
-    def getValue(self, key: Union[str, bytes, date]) -> bytes:
+    def getValue(self, key: Union[str, bytes, date]) -> Optional[bytes]:
         if isinstance(key, date):
             key = datetime.strftime(key, '%Y-%m-%d')
         if isinstance(key, str):
@@ -253,7 +257,7 @@ class EnhancedSqliteKeyValueDB(SqliteKeyValueDB):
     def getVersion(self) -> str:
         return self.version
 
-    def getValues(self, key_s: T, key_e: T) -> List[bytes]:
+    def getRangeValues(self, key_s: KeyType, key_e: KeyType) -> List[bytes]:
         key_s = _toByte(key_s)
         key_e = _toByte(key_e)
         res = []
@@ -266,7 +270,7 @@ class EnhancedSqliteKeyValueDB(SqliteKeyValueDB):
                 res.append(row[0])
         return res
 
-    def putValues(self, keys: Sequence[T], values: Sequence[bytes]):
+    def putValues(self, keys: Sequence[KeyType], values: Sequence[bytes]):
         assert len(keys) == len(values)
         to_insert = []
         for i, key in enumerate(keys):

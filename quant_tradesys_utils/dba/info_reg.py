@@ -27,7 +27,7 @@ class InfoRegistry(object):
             day = day.date()
         return day
 
-    def getTradingTime(self, vtSymbol: str):
+    def getTradingTotalSeconds(self, vtSymbol: str):
         def get_total_secs(tradingTimes):
             _str_to_time = lambda x: time.mktime(time.strptime(x, "%H:%M:%S"))
             total_seconds = 0.0
@@ -47,8 +47,8 @@ class InfoRegistry(object):
                         return total_trading_secs
         raise Exception(f"vtSymbol {vtSymbol} not found in database.")
 
-    def getNumBarsPerDay(self, vtSymbol: str, freq: str):
-        total_secs = self.getTradingTime(vtSymbol)
+    def getEstimatedNumBarsPerDay(self, vtSymbol: str, freq: str):
+        total_secs = self.getTradingTotalSeconds(vtSymbol)
         if freq[-1] == 's':
             multiples = 1
             num = int(freq[:-1])
