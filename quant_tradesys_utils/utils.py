@@ -21,6 +21,19 @@ class ObjectDict(dict):
 
 
 def getVTSymbolPrefix(vtSymbol):
+    """
+    Get the prefix of vtSymbol.
+
+    >>> getVTSymbolPrefix('IF2109.CFFEX')
+    'IF'
+    >>> getVTSymbolPrefix('IF主力')
+    'IF'
+    >>> getVTSymbolPrefix('T2109.CFFEX')
+    'T'
+    >>> getVTSymbolPrefix('T主力')
+    'T'
+    """
+
     m = re.match('^([A-Za-z]{1,2}).*', vtSymbol)
     if m:
         return m.group(1)

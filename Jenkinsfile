@@ -5,7 +5,7 @@ pipeline {
     stage('test') {
       steps {
         sh 'pip3 install -r requirements-dev.txt'
-        sh 'python3 -m pytest .'
+        sh 'python3 -m pytest --doctest-modules .'
       }
     }
     stage('deploy quant-tradesys-api') {
