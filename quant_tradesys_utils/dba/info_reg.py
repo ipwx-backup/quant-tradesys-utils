@@ -42,12 +42,14 @@ class InfoRegistry(object):
             with open(fpath, 'r', encoding='utf-8') as f:
                 items = json.loads(f.read())['items']
                 item = items[-1]
-                for item in items:
-                    if item['vtSymbol'] == vtSymbol:
+                for i in items:
+                    if i['vtSymbol'] == vtSymbol:
+                        item = i
                         break
                 total_trading_secs = get_total_secs(item['tradingTimes'])
                 return total_trading_secs
-        raise Exception(f"vtSymbol {vtSymbol} not found in database.")
+        else:
+            raise Exception(f"vtSymbol {vtSymbol} not found in database, since file not found: {fpath}")
 
     def getEstimatedNumBarsPerDay(self, vtSymbol: str, freq: str):
         total_secs = self.getTradingTotalSeconds(vtSymbol)
