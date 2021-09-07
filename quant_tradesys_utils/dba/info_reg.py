@@ -36,8 +36,8 @@ class InfoRegistry(object):
                 total_seconds += dt
             return total_seconds
 
-        symbol = getVTSymbolPrefix(vtSymbol)
-        fpath = os.path.join(self.root_dir, f'VTSymbolTime/{symbol}.json')
+        prefix = getVTSymbolPrefix(vtSymbol)
+        fpath = os.path.join(self.root_dir, f'VTSymbolTime/{prefix}.json')
         if os.path.isfile(fpath):
             with open(fpath, 'r', encoding='utf-8') as f:
                 items = json.loads(f.read())['items']
@@ -49,7 +49,7 @@ class InfoRegistry(object):
                 total_trading_secs = get_total_secs(item['tradingTimes'])
                 return total_trading_secs
         else:
-            raise Exception(f"vtSymbol {vtSymbol} not found in database, since file not found: {fpath}")
+            raise Exception(f"File not found: {fpath}")
 
     def getEstimatedNumBarsPerDay(self, vtSymbol: str, freq: str):
         total_secs = self.getTradingTotalSeconds(vtSymbol)

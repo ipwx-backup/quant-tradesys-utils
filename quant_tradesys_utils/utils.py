@@ -21,7 +21,7 @@ class ObjectDict(dict):
 
 
 def getVTSymbolPrefix(vtSymbol):
-    m = re.match(f'^([A-Za-z]{1,2}).*', vtSymbol)
+    m = re.match('^([A-Za-z]{1,2}).*', vtSymbol)
     if m:
         return m.group(1)
     return vtSymbol
