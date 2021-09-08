@@ -37,7 +37,7 @@ class InfoRegistry(object):
 
         if self.root_dir is None:
             raise IOError(
-                f'Info-registry data is not installed or is too old.'
+                f'Info-registry data is not installed or is too old.\n'
                 f'Please (re-)install it by:\n'
                 f'  curl http://192.168.0.7:12080/ipwx/quant-tradesys-info-registry/-/raw/master/net-install.sh | sh'
             )
