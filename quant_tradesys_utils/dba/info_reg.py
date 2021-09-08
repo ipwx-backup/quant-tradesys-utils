@@ -1,6 +1,5 @@
 import bisect
 
-import lazy_object_proxy
 import ujson as json
 import os
 from datetime import date, datetime
@@ -12,7 +11,6 @@ from ..utils import getVTSymbolPrefix
 
 __all__ = [
     'InfoRegistry', 'get_info_registry',
-    'info_registry'  # legacy reference
 ]
 
 
@@ -161,6 +159,3 @@ def get_info_registry():
     if _info_registry is None:
         _info_registry = InfoRegistry()
     return _info_registry
-
-
-info_registry = lazy_object_proxy.Proxy(get_info_registry)
