@@ -1,4 +1,6 @@
 import bisect
+
+import lazy_object_proxy
 import ujson as json
 import os
 from datetime import date, datetime
@@ -8,7 +10,10 @@ from typing import *
 from ..utils import getVTSymbolPrefix
 
 
-__all__ = ['InfoRegistry', 'get_info_registry']
+__all__ = [
+    'InfoRegistry', 'get_info_registry',
+    'info_registry'  # legacy reference
+]
 
 
 class InfoRegistry(object):
@@ -28,7 +33,7 @@ class InfoRegistry(object):
                     if cnt:
                         obj = json.loads(cnt)
                         ts = obj['updateTime'] / 1000.
-                        if time.time() - ts > 86400 * 7:
+                        if time.time() - ts <= 86400 * 7:
                             self.root_dir = path
                             break
 
@@ -156,3 +161,6 @@ def get_info_registry():
     if _info_registry is None:
         _info_registry = InfoRegistry()
     return _info_registry
+
+
+info_registry = lazy_object_proxy.Proxy(get_info_registry)
