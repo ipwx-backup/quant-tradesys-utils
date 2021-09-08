@@ -14,7 +14,31 @@ __all__ = ['InfoRegistry', 'info_registry']
 class InfoRegistry(object):
 
     def __init__(self):
-        self.root_dir = os.path.join(os.path.split(os.path.abspath(__file__))[0], '../data/info_reg')
+        candidate_dir = [
+            '/opt/quant-tradesys/info-registry',
+            os.path.expanduser('~/.quant-tradesys-info-registry/info-registry'),
+        ]
+
+        self.root_dir = None
+        for path in candidate_dir:
+            version_file = os.path.join(path, 'version.json')
+            if os.path.isfile(version_file):
+                with open(version_file, 'r', encoding='utf-8') as f:
+                    cnt = f.read().strip()
+                    if cnt:
+                        obj = json.loads(cnt)
+                        ts = obj['updateTime'] / 1000.
+                        if time.time() - ts < 86400 * 7:
+                            self.root_dir = path
+                            break
+
+        if self.root_dir is None:
+            raise IOError(
+                f'Info-registry data is not installed or is too old.'
+                f'Please (re-)install it by:\n'
+                f'  curl http://192.168.0.7:12080/ipwx/quant-tradesys-info-registry/-/raw/master/net-install.sh | sh'
+            )
+
         self._trading_days = {}
         self._aliases = {}
 
