@@ -28,7 +28,7 @@ class InfoRegistry(object):
                     if cnt:
                         obj = json.loads(cnt)
                         ts = obj['updateTime'] / 1000.
-                        if time.time() - ts < 86400 * 7:
+                        if time.time() - ts > 86400 * 7:
                             self.root_dir = path
                             break
 
