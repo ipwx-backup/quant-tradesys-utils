@@ -7,7 +7,7 @@ import filelock
 import pandas as pd
 
 from ..constants import *
-from .info_reg import info_registry
+from .info_reg import get_info_registry
 from .market_db import *
 
 __all__ = ['resolveVTSymbols', 'loadTicks', 'loadBars', 'cachedLoadBars']
@@ -17,6 +17,7 @@ def resolveVTSymbols(vtSymbol: str,
                      since: Optional[Union[str, date, datetime]] = None,
                      until: Optional[Union[str, date, datetime]] = 'today') -> List[Tuple[date, str]]:
     ret = []
+    info_registry = get_info_registry()
     for day in info_registry.getTradingDays(since=since, until=until):
         S = info_registry.getRealVTSymbol(vtSymbol, day)
         ret.append((day, S))

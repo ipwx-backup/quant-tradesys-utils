@@ -8,7 +8,7 @@ from typing import *
 from ..utils import getVTSymbolPrefix
 
 
-__all__ = ['InfoRegistry', 'info_registry']
+__all__ = ['InfoRegistry', 'get_info_registry']
 
 
 class InfoRegistry(object):
@@ -148,4 +148,11 @@ class InfoRegistry(object):
         return default
 
 
-info_registry = InfoRegistry()
+_info_registry = None
+
+
+def get_info_registry():
+    global _info_registry
+    if _info_registry is None:
+        _info_registry = InfoRegistry()
+    return _info_registry
