@@ -1,5 +1,4 @@
 filelock
-lazy-object-proxy
 msgpack
 numpy
 pandas
