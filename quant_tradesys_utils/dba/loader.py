@@ -111,7 +111,9 @@ def loadBars(vtSymbol: str,
 
     if ret:
         if freq == BarFreq.BAR_1d:
-            return pd.DataFrame(ret)
+            df = pd.DataFrame(ret)
+            df = df.set_index('date', drop=True)
+            return df
         else:
             return pd.concat(ret, axis=0)
 
