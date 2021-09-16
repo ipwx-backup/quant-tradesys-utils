@@ -39,7 +39,7 @@ class InfoRegistry(object):
             raise IOError(
                 f'Info-registry data is not installed or is too old.\n'
                 f'Please (re-)install it by:\n'
-                f'  curl http://192.168.0.7:12080/ipwx/quant-tradesys-info-registry/-/raw/master/net-install.sh | sh'
+                f'  curl http://192.168.2.150:12080/ipwx/quant-tradesys-info-registry/-/raw/master/net-install.sh | sh'
             )
 
         self._trading_days = {}

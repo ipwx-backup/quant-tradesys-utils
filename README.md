@@ -13,7 +13,7 @@ pip3 config set global.index-url https://mirrors.ustc.edu.cn/pypi/web/simple
 安装或升级工具包：
 
 ```bash
-pip3 install --upgrade git+http://192.168.0.7:12080/ipwx/quant-tradesys-utils.git
+pip3 install --upgrade git+http://192.168.2.150:12080/ipwx/quant-tradesys-utils.git
 ```
 
 配置数据目录（修改 `/etc/quant-tradesys.yml`）：
