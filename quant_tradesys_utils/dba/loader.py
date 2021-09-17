@@ -78,22 +78,31 @@ def loadBars(vtSymbol: str,
     # batch load by the vtSymbols
     def commit_to_load():
         if to_load:
-            with market_db.openBarDBForRead(to_load[0][1], freq) as db:
+            try:
+                db = market_db.openBarDBForRead(to_load[0][1], freq)
+                db.open()
+            except Exception:  # db open error, probably no db
+                return
+
+            try:
                 if freq == BarFreq.BAR_1d:
                     fn = db.loadDayBarsDataFrame
                 else:
                     fn = db.loadBarsDataFrame
                 df = fn(to_load[0][0], to_load[-1][0])
 
-            if df is not None and len(df) > 0:
-                loaded.append(df)
-            to_load.clear()
+                if df is not None and len(df) > 0:
+                    loaded.append(df)
+            finally:
+                db.close()
+
 
     to_load = []
     loaded = []
     for day, S in resolveVTSymbols(vtSymbol, since=since, until=until):
         if to_load and S != to_load[-1][1]:
             commit_to_load()
+            to_load.clear()
         to_load.append((day, S))
 
     if to_load:
