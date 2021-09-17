@@ -2,6 +2,7 @@ filelock
 msgpack
 numpy
 pandas
+orjson
 python-snappy
 PyYAML
 tables

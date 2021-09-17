@@ -70,52 +70,38 @@ def loadBars(vtSymbol: str,
              since: Optional[Union[str, date, datetime]] = EPOCH_DATE,
              until: Optional[Union[str, date, datetime]] = 'today',
              market_db: Optional[MarketDB] = None) -> Optional[pd.DataFrame]:
-    lastVTSymbol = None
-    db = None
-    loadFn = None
-    ret = []
-
     if isinstance(freq, str):
         freq = BarFreq(freq)
-
     if market_db is None:
         market_db = MarketDB()
 
-    try:
-        for day, S in resolveVTSymbols(vtSymbol, since=since, until=until):
-            if S != lastVTSymbol:
-                try:
-                    if db is not None:
-                        db.close()
-                    db = market_db.openBarDBForRead(S, freq)
-                    if freq == BarFreq.BAR_1d:
-                        loadFn = db.loadDayBar
-                    else:
-                        loadFn = db.loadBarsDataFrame
-                    db.open()
-                except Exception:
-                    db = None
-                lastVTSymbol = S
+    # batch load by the vtSymbols
+    def commit_to_load():
+        if to_load:
+            with market_db.openBarDBForRead(to_load[0][1], freq) as db:
+                if freq == BarFreq.BAR_1d:
+                    fn = db.loadDayBarsDataFrame
+                else:
+                    fn = db.loadBarsDataFrame
+                df = fn(to_load[0][0], to_load[-1][0])
 
-            if db is not None:
-                df = loadFn(day)
-                if df is not None:
-                    if 'vtSymbol' not in df:
-                        df['vtSymbol'] = S
-                    ret.append(df)
+            if df is not None and len(df) > 0:
+                loaded.append(df)
+            to_load.clear()
 
-    finally:
-        if db is not None:
-            db.close()
-            db = None
+    to_load = []
+    loaded = []
+    for day, S in resolveVTSymbols(vtSymbol, since=since, until=until):
+        if to_load and S != to_load[-1][1]:
+            commit_to_load()
+        to_load.append((day, S))
 
-    if ret:
-        if freq == BarFreq.BAR_1d:
-            df = pd.DataFrame(ret)
-            df = df.set_index('date', drop=True)
-            return df
-        else:
-            return pd.concat(ret, axis=0)
+    if to_load:
+        commit_to_load()
+
+    # return the result
+    if loaded:
+        return pd.concat(loaded, axis=0)
 
 
 def cachedLoadBars(vtSymbol: str, freq: Union[BarFreq, str], cache_dir: Optional[str] = None):

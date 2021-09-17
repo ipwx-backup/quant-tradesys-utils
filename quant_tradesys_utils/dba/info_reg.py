@@ -1,9 +1,10 @@
 import bisect
 
-import ujson as json
 import os
-from datetime import date, datetime
+# import orjson as json
 import time
+import ujson as json
+from datetime import date, datetime
 from typing import *
 
 from ..utils import getVTSymbolPrefix
@@ -18,8 +19,8 @@ class InfoRegistry(object):
 
     def __init__(self):
         candidate_dir = [
-            '/opt/quant-tradesys/info-registry',
             os.path.expanduser('~/.quant-tradesys-info-registry/info-registry'),
+            '/opt/quant-tradesys/info-registry',
         ]
 
         self.root_dir = None

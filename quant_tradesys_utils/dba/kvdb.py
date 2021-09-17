@@ -5,30 +5,26 @@ from datetime import date, datetime
 from typing import *
 
 import msgpack
+# import orjson as json
 import snappy
 import ujson as json
 
 __all__ = [
+    'KeyType',
     'SqliteKeyValueDB',
     'EnhancedSqliteKeyValueDB',
     'FileKeyValueDB'
 ]
 
 
-_json_loads = lambda cnt: json.loads(cnt.decode('utf-8'))
+_b = lambda s: s.encode('utf-8') if isinstance(s, str) else s
+_t = lambda s: s.decode('utf-8') if isinstance(s, bytes) else s
+_json_loads = lambda cnt: json.loads(cnt)
 _msgpack_loads = msgpack.loads
-_json_dumps = lambda obj: json.dumps(obj).encode('utf-8')
+_json_dumps = lambda obj: _b(json.dumps(obj))
 _msgpack_dumps = msgpack.dumps
 
 KeyType = Union[str, bytes, date]
-
-
-def _toByte(key: Union[str, bytes, date]):
-    if isinstance(key, date):
-        key = datetime.strftime(key, '%Y-%m-%d')
-    if isinstance(key, str):
-        key = key.encode('utf-8')
-    return key
 
 
 class KeyValueDB(object):
@@ -59,7 +55,7 @@ class KeyValueDB(object):
             payload = _msgpack_loads(cnt[4:])
         elif mode == 2:
             payload = _json_loads(cnt[4:])
-        elif mode == 3: # bytes to str
+        elif mode == 3:  # bytes to str
             payload = cnt[4:].decode('utf-8')
             is_vec = False
         if is_vec:
@@ -80,16 +76,16 @@ class KeyValueDB(object):
     def getKeys(self) -> List[str]:
         raise NotImplementedError()
 
-    def getValue(self, key: Union[str, bytes, date]) -> Optional[bytes]:
+    def getValue(self, key: KeyType) -> Optional[bytes]:
         raise NotImplementedError()
 
-    def putValue(self, key: Union[str, bytes, date], value: Union[str, bytes]):
+    def putValue(self, key: KeyType, value: Union[str, bytes]):
         raise NotImplementedError()
 
-    def loadObject(self, key: Union[str, bytes, date]):
+    def loadObject(self, key: KeyType):
         return self._decode(self.getValue(key), False)
 
-    def storeObject(self, key: Union[str, bytes, date], obj: Any):
+    def storeObject(self, key: KeyType, obj: Any):
         return self.putValue(key, self._encode(obj, 'json'))
 
 
@@ -109,7 +105,7 @@ class FileKeyValueDB(KeyValueDB):
         r.sort()
         return r
 
-    def getValue(self, key: Union[str, bytes, date]) -> Optional[bytes]:
+    def getValue(self, key: KeyType) -> Optional[bytes]:
         if isinstance(key, date):
             key = datetime.strftime(key, '%Y-%m-%d')
         if isinstance(key, bytes):
@@ -120,7 +116,7 @@ class FileKeyValueDB(KeyValueDB):
             with open(p, 'rb') as f:
                 return f.read()
 
-    def putValue(self, key: Union[str, bytes, date], value: Union[str, bytes]):
+    def putValue(self, key: KeyType, value: Union[str, bytes]):
         if isinstance(key, date):
             key = datetime.strftime(key, '%Y-%m-%d')
         if isinstance(key, bytes):
@@ -173,6 +169,13 @@ class SqliteKeyValueDB(KeyValueDB):
         finally:
             cur.close()
 
+    def _keyToBytes(self, key):
+        if isinstance(key, date):
+            key = datetime.strftime(key, '%Y-%m-%d')
+        if isinstance(key, str):
+            key = key.encode('utf-8')
+        return key
+
     def getKeys(self) -> List[str]:
         _s = lambda s: s.decode('utf-8') if isinstance(s, bytes) else s
         with self._scoped_cursor() as cur:
@@ -183,12 +186,8 @@ class SqliteKeyValueDB(KeyValueDB):
                 )
             ]
 
-    def getValue(self, key: Union[str, bytes, date]) -> Optional[bytes]:
-        if isinstance(key, date):
-            key = datetime.strftime(key, '%Y-%m-%d')
-        if isinstance(key, str):
-            key = key.encode('utf-8')
-
+    def getValue(self, key: KeyType) -> Optional[bytes]:
+        key = self._keyToBytes(key)
         with self._scoped_cursor() as cur:
             cur.execute(
                 f'SELECT "value" FROM "{self.table_name}" WHERE "key" = :k',
@@ -198,11 +197,38 @@ class SqliteKeyValueDB(KeyValueDB):
             if row is not None:
                 return row[0]
 
-    def putValue(self, key: Union[str, bytes, date], value: Union[str, bytes]):
-        if isinstance(key, date):
-            key = datetime.strftime(key, '%Y-%m-%d')
-        if isinstance(key, str):
-            key = key.encode('utf-8')
+    def getRangeValues(self,
+                       start: KeyType,
+                       end: KeyType,
+                       return_keys: bool = False
+                       ) -> Union[List[str], List[bytes]]:
+        _s = lambda s: s.decode('utf-8') if isinstance(s, bytes) else s
+        start = self._keyToBytes(start)
+        end = self._keyToBytes(end)
+        res = []
+        with self._scoped_cursor() as cur:
+            select_cols = '"key", "value"' if return_keys else '"value"'
+            cur.execute(
+                f'''
+                    SELECT {select_cols} FROM "{self.table_name}"
+                    WHERE "key" >= :key_start and "key" <= :key_end
+                    ORDER BY "key" ASC
+                ''',
+                {
+                    'key_start': start,
+                    'key_end': end,
+                }
+            )
+            if return_keys:
+                for row in cur:
+                    res.append((_s(row[0]), row[1]))
+            else:
+                for row in cur:
+                    res.append(row[0])
+        return res
+
+    def putValue(self, key: KeyType, value: Union[str, bytes]):
+        key = self._keyToBytes(key)
         if isinstance(value, str):
             value = value.encode('utf-8')
 
@@ -213,12 +239,27 @@ class SqliteKeyValueDB(KeyValueDB):
             )
             self.conn.commit()
 
+    def putValues(self, keys: Sequence[KeyType], values: Sequence[bytes]):
+        to_insert = []
+        for key, value in zip(keys, values):
+            to_insert.append((
+                self._keyToBytes(key),
+                value
+            ))
+
+        with self._scoped_cursor() as cur:
+            cur.executemany(
+                f'INSERT OR REPLACE INTO "{self.table_name}" ("key", "value") VALUES (?, ?);',
+                to_insert
+            )
+            self.conn.commit()
+
 
 class EnhancedSqliteKeyValueDB(SqliteKeyValueDB):
-    '''
+    """
     Enhanced SqliteKeyValueDB with batch load/save
     and version management.
-    '''
+    """
     def __init__(self, path: str, table_name: str='data', version: Optional[str] = None):
         super().__init__(path, self.switch_table(table_name, version))
         self.version = version
@@ -256,33 +297,6 @@ class EnhancedSqliteKeyValueDB(SqliteKeyValueDB):
 
     def getVersion(self) -> str:
         return self.version
-
-    def getRangeValues(self, key_s: KeyType, key_e: KeyType) -> List[bytes]:
-        key_s = _toByte(key_s)
-        key_e = _toByte(key_e)
-        res = []
-        with self._scoped_cursor() as cur:
-            sql_string = f"SELECT value FROM '{self.table_name}' \
-                WHERE key >= X'{key_s.hex()}' and key <= X'{key_e.hex()}'"
-            sql_string += 'ORDER BY key ASC'
-            cur.execute(sql_string)
-            for row in cur:
-                res.append(row[0])
-        return res
-
-    def putValues(self, keys: Sequence[KeyType], values: Sequence[bytes]):
-        assert len(keys) == len(values)
-        to_insert = []
-        for i, key in enumerate(keys):
-            bk = _toByte(key)
-            value = values[i]
-            assert isinstance(value, bytes)
-            to_insert.append((bk, value))
-
-        with self._scoped_cursor() as cur:
-            sql_string = f'INSERT OR REPLACE INTO "{self.table_name}" (key, value) VALUES (?, ?);'
-            cur.executemany(sql_string, to_insert)
-            self.conn.commit()
 
     def clear(self):
         with self._scoped_cursor() as cur:

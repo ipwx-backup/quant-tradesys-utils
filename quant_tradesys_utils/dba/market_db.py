@@ -80,6 +80,23 @@ class BarDB(SqliteKeyValueDB):
                 r[col] = math.nan
         return ObjectDict(r)
 
+    def _process_day_bar(self, k, r):
+        r = self._process_bar(r)
+        # NOTE: `dateTime` is populated from `endTs`.
+        #
+        # While in day-time, night bars will only have `endTs` equals to the end timestamp of the night-time,
+        # and will not be the same as the date of the day bar.
+        # (i.e., `r['date'] = r.pop('dateTime').date()` cannot be used)
+        #
+        # Thus we need to directly use `day` as its date.
+        if isinstance(k, str):
+            k = datetime.strptime(k, '%Y-%m-%d')
+        if isinstance(k, datetime):
+            k = k.date()
+        r['date'] = k
+        r.pop('dateTime', None)
+        return r
+
     def getDays(self) -> List[date]:
         return [datetime.strptime(k, '%Y-%m-%d').date() for k in self.getKeys()]
 
@@ -88,24 +105,44 @@ class BarDB(SqliteKeyValueDB):
         if r is not None:
             r = self._decode(r, is_vec=False)
             if r is not None:
-                r = self._process_bar(r)
-                r['date'] = r.pop('dateTime').date()
+                r = self._process_day_bar(day, r)
         return r
 
-    def loadDayBarsDataFrame(self) -> pd.DataFrame:
-        r = pd.DataFrame(data=[self.loadDayBar(d) for d in self.getDays()])
-        if len(r) > 0:
+    def loadDayBars(self, start, end) -> Optional[List[ObjectDict]]:
+        return [
+            self._process_day_bar(k, self._decode(v, is_vec=False))
+            for k, v in self.getRangeValues(start, end, return_keys=True)
+        ]
+
+    def loadDayBarsDataFrame(self, start, end) -> Optional[pd.DataFrame]:
+        r = self.loadDayBars(start, end)
+        if r:
+            r = pd.DataFrame(data=r)
             r.set_index('date', inplace=True)
-        return r
+            return r
 
-    def loadBars(self, day) -> Optional[List[ObjectDict]]:
-        r = self.getValue(day)
-        if r is not None:
-            r = [self._process_bar(i) for i in self._decode(r, is_vec=True)]
-        return r
+    def loadBars(self,
+                 start: KeyType,
+                 end: Optional[KeyType] = None  # if not specified, `end` = `start`
+                 ) -> Optional[List[ObjectDict]]:
+        rows = None
+        if end is None:
+            r = self.getValue(start)
+            if r is not None:
+                rows = [self._process_bar(i) for i in self._decode(r, is_vec=True)]
+        else:
+            rs = self.getRangeValues(start, end)
+            if rs:
+                rows = []
+                for r in rs:
+                    rows.extend((self._process_bar(i) for i in self._decode(r, is_vec=True)))
+        return rows
 
-    def loadBarsDataFrame(self, day) -> Optional[pd.DataFrame]:
-        r = self.loadBars(day)
+    def loadBarsDataFrame(self,
+                          start: KeyType,
+                          end: Optional[KeyType] = None  # if not specified, `end` = `start`
+                          ) -> Optional[pd.DataFrame]:
+        r = self.loadBars(start, end)
         if r is not None:
             r = pd.DataFrame(r)
             if len(r) > 0:

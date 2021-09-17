@@ -1,5 +1,4 @@
 import re
-from datetime import time
 from typing import *
 
 import numpy as np
@@ -41,6 +40,8 @@ def getVTSymbolPrefix(vtSymbol):
 
 
 def split_by_day(df: pd.DataFrame) -> List[pd.DataFrame]:
+    from datetime import time
+
     dates = np.array(df.index.map(lambda o: o.date()))
     times = np.array(df.index.map(lambda o: o.time()))
 
