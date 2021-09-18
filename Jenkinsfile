@@ -15,7 +15,7 @@ pipeline {
       steps {
         sh './ci-scripts/deploy.sh quant-tradesys-api'
         sh 'ssh root@quant-tradesys-api "supervisorctl restart quant-tradesys-api"'
-        sh 'ssh root@quant-tradesys-api "supervisorctl restart quant-data-explorer"'
+        sh 'ssh root@quant-tradesys-api "supervisorctl restart data-explorer"'
       }
     }
     stage('deploy quant-tradesys-testbed1') {
