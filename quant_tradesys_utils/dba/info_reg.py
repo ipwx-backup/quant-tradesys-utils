@@ -55,6 +55,23 @@ class InfoRegistry(object):
             day = day.date()
         return day
 
+    def getContract(self, vtSymbol: str):
+        prefix = getVTSymbolPrefix(vtSymbol)
+        path = os.path.join(self.root_dir, f'Contract/{prefix}.json')
+        with open(path, 'r', encoding='utf-8') as f:
+            items = json.loads(f.read())['contracts']
+            first_item = None
+            now = datetime.now().date()
+            for i in items:
+                if i['vtSymbol'] == vtSymbol:
+                    return i
+                dt = datetime.strptime(i['expireDate'], '%Y-%m-%d').date()
+                if dt > now and first_item is None:
+                    first_item = i
+            if first_item is not None:
+                return first_item
+            return items[-1]
+
     def getTradingTotalSeconds(self, vtSymbol: str):
         def get_total_secs(tradingTimes):
             _str_to_time = lambda x: time.mktime(time.strptime(x, "%H:%M:%S"))
@@ -63,21 +80,8 @@ class InfoRegistry(object):
                 dt = _str_to_time(timespan['end']) - _str_to_time(timespan['start'])
                 total_seconds += dt
             return total_seconds
-
-        prefix = getVTSymbolPrefix(vtSymbol)
-        fpath = os.path.join(self.root_dir, f'VTSymbolTime/{prefix}.json')
-        if os.path.isfile(fpath):
-            with open(fpath, 'r', encoding='utf-8') as f:
-                items = json.loads(f.read())['items']
-                item = items[-1]
-                for i in items:
-                    if i['vtSymbol'] == vtSymbol:
-                        item = i
-                        break
-                total_trading_secs = get_total_secs(item['tradingTimes'])
-                return total_trading_secs
-        else:
-            raise Exception(f"File not found: {fpath}")
+        c = self.getContract(vtSymbol)
+        return get_total_secs(c['tradingTimes'])
 
     def getEstimatedNumBarsPerDay(self, vtSymbol: str, freq: str):
         total_secs = self.getTradingTotalSeconds(vtSymbol)
