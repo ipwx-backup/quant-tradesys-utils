@@ -39,16 +39,29 @@ def getVTSymbolPrefix(vtSymbol):
     return vtSymbol
 
 
-def split_by_day(df: pd.DataFrame) -> List[pd.DataFrame]:
+def split_by_day(df: pd.DataFrame, split_after_night: bool = False) -> List[pd.DataFrame]:
     from datetime import time
 
     dates = np.array(df.index.map(lambda o: o.date()))
     times = np.array(df.index.map(lambda o: o.time()))
 
-    break_pos = np.where(
+    # generate the mask for selecting break positions
+    mask = (
+        # this condition is activated for day-only contracts
         ((dates[:-1] != dates[1:]) & (times[:-1] < time(17, 0)) & (times[:-1] > time(7, 0))) |
-        ((times[:-1] < time(17, 0)) & (times[1:] > time(19, 0)))
-    )[0]
+        # this condition is activated for day-night contracts
+        ((times[:-1] < time(17, 0)) & (times[1:] > time(19, 0)))  # day->night positions
+    )
+
+    if split_after_night:
+        mask |= (
+            # this condition is activated for day-night contracts, where night period ends before 24:00
+            ((dates[:-1] != dates[1:]) & (times[:-1] > time(19, 0)) & (times[1:] > time(7, 0))) |
+            # this condition is activated for day-night contracts, where night period ends after 24:00
+            (times[:-1] < time(3, 0)) & (times[1:] > time(7, 0))
+        )
+
+    break_pos = np.where(mask)[0]
 
     ret = []
     start_idx = 0
