@@ -56,6 +56,7 @@ class InfoRegistry(object):
         return day
 
     def getContract(self, vtSymbol: str):
+        vtSymbol = str(vtSymbol)
         prefix = getVTSymbolPrefix(vtSymbol)
         path = os.path.join(self.root_dir, f'Contract/{prefix}.json')
         with open(path, 'r', encoding='utf-8') as f:
@@ -73,6 +74,7 @@ class InfoRegistry(object):
             return items[-1]
 
     def getVTSymbolTime(self, vtSymbol: str):
+        vtSymbol = str(vtSymbol)
         prefix = getVTSymbolPrefix(vtSymbol)
         path = os.path.join(self.root_dir, f'VTSymbolTime/{prefix}.json')
         with open(path, 'r', encoding='utf-8') as f:
@@ -90,6 +92,7 @@ class InfoRegistry(object):
             return items[-1]
 
     def getTradingTotalSeconds(self, vtSymbol: str):
+        vtSymbol = str(vtSymbol)
         def get_total_secs(tradingTimes):
             _str_to_time = lambda x: time.mktime(time.strptime(x, "%H:%M:%S"))
             total_seconds = 0.0
@@ -101,6 +104,7 @@ class InfoRegistry(object):
         return get_total_secs(c['tradingTimes'])
 
     def getEstimatedNumBarsPerDay(self, vtSymbol: str, freq: str):
+        vtSymbol = str(vtSymbol)
         total_secs = self.getTradingTotalSeconds(vtSymbol)
         if freq[-1] == 's':
             multiples = 1
@@ -143,6 +147,7 @@ class InfoRegistry(object):
                         vtSymbol: str,
                         day: Union[datetime, date, str],
                         **kwargs) -> str:
+        vtSymbol = str(vtSymbol)
         default = kwargs.get('default', vtSymbol)
         day = self._parse_date(day)
 
