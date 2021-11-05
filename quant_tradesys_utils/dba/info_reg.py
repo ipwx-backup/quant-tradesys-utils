@@ -72,6 +72,23 @@ class InfoRegistry(object):
                 return first_item
             return items[-1]
 
+    def getVTSymbolTime(self, vtSymbol: str):
+        prefix = getVTSymbolPrefix(vtSymbol)
+        path = os.path.join(self.root_dir, f'VTSymbolTime/{prefix}.json')
+        with open(path, 'r', encoding='utf-8') as f:
+            items = json.loads(f.read())['items']
+            first_item = None
+            now = datetime.now().date()
+            for i in items:
+                if i['vtSymbol'] == vtSymbol:
+                    return i
+                dt = datetime.strptime(i['lastTradeDate'], '%Y-%m-%d').date()
+                if dt > now and first_item is None:
+                    first_item = i
+            if first_item is not None:
+                return first_item
+            return items[-1]
+
     def getTradingTotalSeconds(self, vtSymbol: str):
         def get_total_secs(tradingTimes):
             _str_to_time = lambda x: time.mktime(time.strptime(x, "%H:%M:%S"))
@@ -80,7 +97,7 @@ class InfoRegistry(object):
                 dt = _str_to_time(timespan['end']) - _str_to_time(timespan['start'])
                 total_seconds += dt
             return total_seconds
-        c = self.getContract(vtSymbol)
+        c = self.getVTSymbolTime(vtSymbol)
         return get_total_secs(c['tradingTimes'])
 
     def getEstimatedNumBarsPerDay(self, vtSymbol: str, freq: str):
