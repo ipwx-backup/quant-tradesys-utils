@@ -30,9 +30,6 @@ class TickDB(FileKeyValueDB):
                 r[col] = math.nan
         return ObjectDict(r)
 
-    def getDays(self) -> List[date]:
-        return [datetime.strptime(k, '%Y-%m-%d').date() for k in self.getKeys()]
-
     def loadTicks(self, day) -> Optional[List[ObjectDict]]:
         r = self.getValue(day)
         if r is not None:
@@ -97,9 +94,6 @@ class BarDB(SqliteKeyValueDB):
         r.pop('dateTime', None)
         return r
 
-    def getDays(self) -> List[date]:
-        return [datetime.strptime(k, '%Y-%m-%d').date() for k in self.getKeys()]
-
     def loadDayBar(self, day) -> Optional[ObjectDict]:
         r = self.getValue(day)
         if r is not None:
@@ -154,9 +148,6 @@ class BarDB(SqliteKeyValueDB):
 # DayFactorDB
 # ===========
 class DayFactorDB(SqliteKeyValueDB):
-
-    def getDays(self) -> List[date]:
-        return [datetime.strptime(k, '%Y-%m-%d').date() for k in self.getKeys()]
 
     def load(self, day) -> Optional[Any]:
         return self._decode(self.getValue(day), is_vec=False)

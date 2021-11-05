@@ -76,6 +76,9 @@ class KeyValueDB(object):
     def getKeys(self) -> List[str]:
         raise NotImplementedError()
 
+    def getDays(self) -> List[date]:
+        return [datetime.strptime(k, '%Y-%m-%d').date() for k in self.getKeys()]
+
     def getValue(self, key: KeyType) -> Optional[bytes]:
         raise NotImplementedError()
 
