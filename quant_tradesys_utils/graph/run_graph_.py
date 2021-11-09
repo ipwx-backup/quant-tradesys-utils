@@ -52,9 +52,10 @@ def run_graph(g,
 
         df_out = pd.DataFrame(
             data={
-                k: pd.Series(v.reshape([len(df_in)]), index=df_in.index)
+                k: v.reshape([len(df_in)])
                 for k, v in out_dict.items()
-            }
+            },
+            index=df_in.index
         )
         del out_dict
         del df_in

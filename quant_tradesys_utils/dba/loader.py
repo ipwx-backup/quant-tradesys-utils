@@ -17,9 +17,8 @@ def resolveVTSymbols(vtSymbol: str,
                      since: Optional[Union[str, date, datetime]] = None,
                      until: Optional[Union[str, date, datetime]] = 'today') -> List[Tuple[date, str]]:
     ret = []
-    info_registry = get_info_registry()
-    for day in info_registry.getTradingDays(since=since, until=until):
-        S = info_registry.getRealVTSymbol(vtSymbol, day)
+    for day in get_info_registry().getTradingDays(since=since, until=until):
+        S = get_info_registry().getRealVTSymbol(vtSymbol, day)
         ret.append((day, S))
     return ret
 
@@ -111,9 +110,7 @@ def loadBars(vtSymbol: str,
 
     if ret:
         if freq == BarFreq.BAR_1d:
-            df = pd.DataFrame(ret)
-            df = df.set_index('date', drop=True)
-            return df
+            return pd.DataFrame(ret)
         else:
             return pd.concat(ret, axis=0)
 

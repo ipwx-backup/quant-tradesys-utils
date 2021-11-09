@@ -1,5 +1,4 @@
 import bisect
-
 import ujson as json
 import os
 from datetime import date, datetime
@@ -9,39 +8,13 @@ from typing import *
 from ..utils import getVTSymbolPrefix
 
 
-__all__ = [
-    'InfoRegistry', 'get_info_registry',
-]
+__all__ = ['InfoRegistry', 'get_info_registry']
 
 
 class InfoRegistry(object):
 
     def __init__(self):
-        candidate_dir = [
-            '/opt/quant-tradesys/info-registry',
-            os.path.expanduser('~/.quant-tradesys-info-registry/info-registry'),
-        ]
-
-        self.root_dir = None
-        for path in candidate_dir:
-            version_file = os.path.join(path, 'version.json')
-            if os.path.isfile(version_file):
-                with open(version_file, 'r', encoding='utf-8') as f:
-                    cnt = f.read().strip()
-                    if cnt:
-                        obj = json.loads(cnt)
-                        ts = obj['updateTime'] / 1000.
-                        if time.time() - ts <= 86400 * 7:
-                            self.root_dir = path
-                            break
-
-        if self.root_dir is None:
-            raise IOError(
-                f'Info-registry data is not installed or is too old.\n'
-                f'Please (re-)install it by:\n'
-                f'  curl http://192.168.0.7:12080/ipwx/quant-tradesys-info-registry/-/raw/master/net-install.sh | sh'
-            )
-
+        self.root_dir = os.path.join(os.path.split(os.path.abspath(__file__))[0], '../data/info_reg')
         self._trading_days = {}
         self._aliases = {}
 
@@ -63,20 +36,16 @@ class InfoRegistry(object):
                 total_seconds += dt
             return total_seconds
 
-        prefix = getVTSymbolPrefix(vtSymbol)
-        fpath = os.path.join(self.root_dir, f'VTSymbolTime/{prefix}.json')
+        symbol = getVTSymbolPrefix(vtSymbol)
+        fpath = os.path.join(self.root_dir, f'VTSymbolTime/{symbol}.json')
         if os.path.isfile(fpath):
             with open(fpath, 'r', encoding='utf-8') as f:
                 items = json.loads(f.read())['items']
-                item = items[-1]
-                for i in items:
-                    if i['vtSymbol'] == vtSymbol:
-                        item = i
-                        break
-                total_trading_secs = get_total_secs(item['tradingTimes'])
-                return total_trading_secs
-        else:
-            raise Exception(f"File not found: {fpath}")
+                for item in items:
+                    if item['vtSymbol'] == vtSymbol:
+                        total_trading_secs = get_total_secs(item['tradingTimes'])
+                        return total_trading_secs
+        raise Exception(f"vtSymbol {vtSymbol} not found in database.")
 
     def getEstimatedNumBarsPerDay(self, vtSymbol: str, freq: str):
         total_secs = self.getTradingTotalSeconds(vtSymbol)
@@ -149,7 +118,42 @@ class InfoRegistry(object):
         if idx >= 0:
             return symbols[idx]
         return default
-
+    
+    def getAllVTSymbols(self):
+        path = os.path.join(self.root_dir, 'VTSymbolAlias')
+        files = []
+        for p in os.listdir(path):
+            if len(p) <= 5 or p[-5:] != '.json' or '主力' not in p:
+                continue
+            if '前' in p or '次' in p:
+                continue
+            p = os.path.join(path, p)
+            if os.path.isfile(p):
+                files.append(p)
+        vtsymbols = []
+        for p in files:
+            with open(p, 'r') as f:
+                symbol_mapping = json.loads(f.read())
+                vtsymbols.append(symbol_mapping['name'])
+                for item in symbol_mapping['mapping']:
+                    vtsymbols.append(item['vtSymbol'])
+        return vtsymbols
+    
+    def getContractTimeSpan(self, contract: str):
+        assert "主力" in contract
+        start = None
+        end = None
+        path = os.path.join(self.root_dir, 'VTSymbolAlias')
+        with open(os.path.join(path,contract+'.json')) as f:
+            symbol_mapping = json.loads(f.read())
+            start = symbol_mapping['mapping'][0]['startDate']
+        path = os.path.join(self.root_dir, 'VTSymbolTime')
+        with open(os.path.join(path,contract[:-2]+'.json')) as f:
+            info = json.loads(f.read())
+            t1 = str(self._parse_date('today'))
+            t2 = info['items'][-1]['lastTradeDate']
+            end = t1 if t1 < t2 else t2
+        return [start, end]
 
 _info_registry = None
 

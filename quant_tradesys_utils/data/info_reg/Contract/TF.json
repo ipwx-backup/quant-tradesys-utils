@@ -1,0 +1,88 @@
+{
+    "contracts": [
+        {
+            "trader": "trader/simnow-ipwx",
+            "vtSymbol": "TF2109.CFFEX",
+            "symbol": "TF2109",
+            "exchange": "CFFEX",
+            "product": "FUTURES",
+            "name": "5年期国债2109",
+            "volumeMultiple": 10000.0,
+            "priceTick": 0.005,
+            "expireDate": "2021-09-10",
+            "startDeliveryDate": "2021-09-13",
+            "longMarginRatio": 0.012,
+            "shortMarginRatio": 0.012,
+            "maxMarginSideAlgorithm": true,
+            "commRate": {
+                "trader": "trader/simnow-ipwx",
+                "vtSymbol": "",
+                "symbol": "TF",
+                "exchange": "",
+                "openRatioByMoney": 0.0,
+                "openRatioByVolume": 3.0,
+                "closeRatioByMoney": 0.0,
+                "closeRatioByVolume": 3.0,
+                "closeTodayRatioByMoney": 0.0,
+                "closeTodayRatioByVolume": 0.0
+            },
+            "orderCommRate": null
+        },
+        {
+            "trader": "trader/simnow-ipwx",
+            "vtSymbol": "TF2112.CFFEX",
+            "symbol": "TF2112",
+            "exchange": "CFFEX",
+            "product": "FUTURES",
+            "name": "5年期国债2112",
+            "volumeMultiple": 10000.0,
+            "priceTick": 0.005,
+            "expireDate": "2021-12-10",
+            "startDeliveryDate": "2021-12-13",
+            "longMarginRatio": 0.012,
+            "shortMarginRatio": 0.012,
+            "maxMarginSideAlgorithm": true,
+            "commRate": {
+                "trader": "trader/simnow-ipwx",
+                "vtSymbol": "",
+                "symbol": "TF",
+                "exchange": "",
+                "openRatioByMoney": 0.0,
+                "openRatioByVolume": 3.0,
+                "closeRatioByMoney": 0.0,
+                "closeRatioByVolume": 3.0,
+                "closeTodayRatioByMoney": 0.0,
+                "closeTodayRatioByVolume": 0.0
+            },
+            "orderCommRate": null
+        },
+        {
+            "trader": "trader/simnow-ipwx",
+            "vtSymbol": "TF2203.CFFEX",
+            "symbol": "TF2203",
+            "exchange": "CFFEX",
+            "product": "FUTURES",
+            "name": "5年期国债2203",
+            "volumeMultiple": 10000.0,
+            "priceTick": 0.005,
+            "expireDate": "2022-03-11",
+            "startDeliveryDate": "2022-03-14",
+            "longMarginRatio": 0.012,
+            "shortMarginRatio": 0.012,
+            "maxMarginSideAlgorithm": true,
+            "commRate": {
+                "trader": "trader/simnow-ipwx",
+                "vtSymbol": "",
+                "symbol": "TF",
+                "exchange": "",
+                "openRatioByMoney": 0.0,
+                "openRatioByVolume": 3.0,
+                "closeRatioByMoney": 0.0,
+                "closeRatioByVolume": 3.0,
+                "closeTodayRatioByMoney": 0.0,
+                "closeTodayRatioByVolume": 0.0
+            },
+            "orderCommRate": null
+        }
+    ]
+}
