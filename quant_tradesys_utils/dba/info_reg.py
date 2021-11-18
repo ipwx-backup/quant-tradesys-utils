@@ -2,6 +2,7 @@ import bisect
 
 import os
 # import orjson as json
+import re
 import time
 import ujson as json
 from datetime import date, datetime
@@ -176,6 +177,42 @@ class InfoRegistry(object):
         if idx >= 0:
             return symbols[idx]
         return default
+
+    def getAllVTSymbols(self, no_alias: bool = False):
+        root_dir = os.path.join(self.root_dir, 'VTSymbolAlias')
+        pattern = re.compile(r'^([A-Za-z]+)主力\.json$')
+        ret = []
+        for name in os.listdir(root_dir):
+            if not pattern.match(name):
+                continue
+            path = os.path.join(root_dir, name)
+            with open(path, 'r', encoding='utf-8') as f:
+                symbol_mapping = json.loads(f.read())
+                if not no_alias:
+                    ret.append(symbol_mapping['name'])
+                for item in symbol_mapping['mapping']:
+                    ret.append(item['vtSymbol'])
+        return ret
+
+    def getContractTimeSpan(self, contract: str):
+        prefix = getVTSymbolPrefix(contract)
+        start = None
+        end = None
+
+        # read the start time
+        root_dir = os.path.join(self.root_dir, 'VTSymbolAlias')
+        with open(os.path.join(root_dir, f'{prefix}主力.json')) as f:
+            symbol_mapping = json.loads(f.read())
+            start = symbol_mapping['mapping'][0]['startDate']
+
+        # read the end time
+        root_dir = os.path.join(self.root_dir, 'VTSymbolTime')
+        with open(os.path.join(root_dir, f'{prefix}.json')) as f:
+            info = json.loads(f.read())
+            t1 = str(self._parse_date('today'))
+            t2 = info['items'][-1]['lastTradeDate']
+            end = t1 if t1 < t2 else t2
+        return start, end
 
 
 _info_registry = None

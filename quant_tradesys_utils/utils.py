@@ -32,7 +32,6 @@ def getVTSymbolPrefix(vtSymbol):
     >>> getVTSymbolPrefix('T主力')
     'T'
     """
-
     m = re.match('^([A-Za-z]{1,2}).*', vtSymbol)
     if m:
         return m.group(1)
