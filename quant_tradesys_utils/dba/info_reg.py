@@ -58,6 +58,16 @@ class InfoRegistry(object):
 
     def getContract(self, vtSymbol: str):
         vtSymbol = str(vtSymbol)
+
+        # pre-processing: if we're query about some known VTSymbol alias, we only want
+        # to pick up a contract which belongs to this VTSymbol alias
+        alias = self._loadVTSymbolAliasFile(vtSymbol)
+        if alias is None:
+            alias_names = None
+        else:
+            alias_names = set(alias[1])
+
+        # now determine which contract information to use
         prefix = getVTSymbolPrefix(vtSymbol)
         path = os.path.join(self.root_dir, f'Contract/{prefix}.json')
         with open(path, 'r', encoding='utf-8') as f:
@@ -67,6 +77,9 @@ class InfoRegistry(object):
             for i in items:
                 if i['vtSymbol'] == vtSymbol:
                     return i
+                if alias_names and (i['vtSymbol'] not in alias_names):
+                    # filter out unwanted contracts
+                    continue
                 dt = datetime.strptime(i['expireDate'], '%Y-%m-%d').date()
                 if dt > now and first_item is None:
                     first_item = i
@@ -144,15 +157,7 @@ class InfoRegistry(object):
             days = [d for d in days if (since is None or d >= since) and (until is None or d <= until)]
         return days
 
-    def getRealVTSymbol(self,
-                        vtSymbol: str,
-                        day: Union[datetime, date, str],
-                        **kwargs) -> str:
-        vtSymbol = str(vtSymbol)
-        default = kwargs.get('default', vtSymbol)
-        day = self._parse_date(day)
-
-        # load the alias file
+    def _loadVTSymbolAliasFile(self, vtSymbol: str):
         alias = self._aliases.get(vtSymbol)
         if alias is None:
             alias_file = os.path.join(self.root_dir, f'VTSymbolAlias/{vtSymbol}.json')
@@ -164,7 +169,18 @@ class InfoRegistry(object):
                         [datetime.strptime(i['startDate'], '%Y-%m-%d').date() for i in o],
                         [i['vtSymbol'] for i in o]
                     )
+        return alias
 
+    def getRealVTSymbol(self,
+                        vtSymbol: str,
+                        day: Union[datetime, date, str],
+                        **kwargs) -> str:
+        vtSymbol = str(vtSymbol)
+        default = kwargs.get('default', vtSymbol)
+        day = self._parse_date(day)
+
+        # load the alias file
+        alias = self._loadVTSymbolAliasFile(vtSymbol)
         if alias is None:
             return default
 
