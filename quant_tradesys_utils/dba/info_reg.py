@@ -20,12 +20,15 @@ class InfoRegistry(object):
 
     def __init__(self):
         candidate_dir = [
+            os.path.realpath(os.path.join(os.path.split(os.path.abspath(__file__))[0], '../data')),
             os.path.expanduser('~/.quant-tradesys-info-registry/info-registry'),
             '/opt/quant-tradesys/info-registry',
         ]
 
         self.root_dir = None
-        for path in candidate_dir:
+        version_ts = None
+
+        for i, path in enumerate(candidate_dir):
             version_file = os.path.join(path, 'version.json')
             if os.path.isfile(version_file):
                 with open(version_file, 'r', encoding='utf-8') as f:
@@ -33,9 +36,9 @@ class InfoRegistry(object):
                     if cnt:
                         obj = json.loads(cnt)
                         ts = obj['updateTime'] / 1000.
-                        if time.time() - ts <= 86400 * 7:
+                        if (version_ts is None or ts > version_ts) and (i == 0 or time.time() - ts <= 86400 * 7):
                             self.root_dir = path
-                            break
+                            version_ts = ts
 
         if self.root_dir is None:
             raise IOError(
